@@ -2,8 +2,8 @@ import { createRoot } from 'react-dom/client'
 import type { PolicyOption, ProjectInput, YearsOption } from './types.ts'
 import { funds } from './generated/funds.ts'
 import { etfs, isEtfKey } from './etfs.ts'
-import { fsmLondon, PPA_MAINTENANCE_FEE, project, required } from './model.ts'
-import { annualRate, money, pct } from './format.ts'
+import { fsmLondon, PPA_MAINTENANCE_FEE, project } from './model.ts'
+import { annualRate, money } from './format.ts'
 import { byId } from './dom.ts'
 import { provider, providerIcons } from './components/providers.tsx'
 import { buildFeePanel } from './feeLines.ts'
@@ -14,8 +14,8 @@ import { BalanceChart } from './components/BalanceChart.tsx'
 import { Breakdown } from './components/Breakdown.tsx'
 import { FeeLines } from './components/FeeLines.tsx'
 import { FundTable } from './components/FundTable.tsx'
-import { Gains } from './components/Gains.tsx'
-import { EtfHistoryTable, Headline, Legend } from './components/Header.tsx'
+import { Headline, Legend } from './components/Header.tsx'
+import { Research } from './components/Research.tsx'
 import { AgeSweep, Policies, StmtNotes } from './components/Outlook.tsx'
 
 const presets: Record<string, number> = {
@@ -107,7 +107,6 @@ function inputs(): AppInputs {
 const headlineRoot = createRoot(byId('headline'))
 const legendRoot = createRoot(byId('legend'))
 const plotRoot = createRoot(byId('plot'))
-const gainsRoot = createRoot(byId('gainStories'))
 const breakdownRoot = createRoot(byId('breakdown'))
 const stmtNotesRoot = createRoot(byId('stmtNotes'))
 const policiesRoot = createRoot(byId('policies'))
@@ -117,7 +116,7 @@ const feeDetailsRoot = createRoot(byId('feeDetails'))
 const comparisonFeesRoot = createRoot(byId('comparisonFees'))
 const comparisonDetailRoot = createRoot(byId('comparisonDetail'))
 const tableRoot = createRoot(byId('fundTableRoot'))
-const etfHistoryRoot = createRoot(byId('etfHistory'))
+const researchRoot = createRoot(byId('researchRoot'))
 
 const otherHelpByPreset: Record<string, string> = {
   EPF: 'EPF Conventional 2021–25 geometric mean',
@@ -152,23 +151,22 @@ function render(): void {
   const r = project(p)
   const name = byId<HTMLSelectElement>('benchmark').value
   const span = r.count === 1 ? 'One payment in 2026' : r.count + ' annual payments from 2026 to ' + (2025 + r.count)
-  byId('schedule').textContent = span + ' · ' + money(r.paid) + ' contributed to each option'
+  const labels: [string, string] = [
+    p.reinvest && r.rebates > 0.5 ? 'PRS + ' + name : 'PRS',
+    p.reinvest && (r.altSaving > 0 || (r.count > 1 && r.altLater > 0)) ? name + ' + tax savings' : name
+  ]
   const showPolicy = r.count > 5 && r.later > 0
   byId('policyResults').hidden = !showPolicy
-  if (showPolicy) policiesRoot.render(<Policies input={p} result={r} name={name} />)
+  if (showPolicy) {
+    const extended = p.policy === 'extend' ? r : project({ ...p, policy: 'extend' })
+    const through = p.policy === 'current' ? r : project({ ...p, policy: 'current' })
+    policiesRoot.render(
+      <Policies extended={extended} through={through} selected={p.policy ?? 'current'} reinvest={p.reinvest} labels={labels} />
+    )
+  }
   const excess = p.amount - 3000
   byId('amountNotice').textContent =
     excess > 0 ? 'The ' + money(excess) + ' above the RM3,000 annual limit earns no additional PRS tax relief.' : ''
-  byId('rates').textContent =
-    'Net annual assumptions · PRS ' +
-    pct(p.rate) +
-    ' / ' +
-    name +
-    ' ' +
-    pct(p.other) +
-    ' · Sales charge ' +
-    pct(p.load) +
-    (p.costs ? ' · FSMOne standard London order estimates' : '')
   byId('agePreset').hidden = !(p.minEnd === 55 && p.end !== 55)
   byId('ageNotice').textContent = p.note
   byId('epfRoom').style.display = isEPF(name) ? '' : 'none'
@@ -187,28 +185,34 @@ function render(): void {
     comparisonFeesRoot.render(<FeeLines lines={feePanel.comparison.fees} idPrefix="comparisonFees" />)
     comparisonDetailRoot.render(<FeeLines lines={feePanel.comparison.detail} idPrefix="comparisonDetail" />)
   }
-  const totalLabel = p.reinvest && r.rebates > 0 ? 'PRS + tax savings' : 'PRS'
-  const altLabel = p.reinvest && (r.altSaving > 0 || (r.count > 1 && r.altLater > 0)) ? name + ' + tax savings' : name
-  headlineRoot.render(<Headline result={r} name={name} />)
-  legendRoot.render(<Legend totalLabel={totalLabel} total={r.total} altLabel={altLabel} alt={r.alt} />)
-  gainsRoot.render(<Gains result={r} reinvest={p.reinvest} name={name} />)
-  breakdownRoot.render(<Breakdown input={p} result={r} name={name} span={span} />)
-  stmtNotesRoot.render(<StmtNotes span={span} amount={p.amount} name={name} prsReturn={required(p)} />)
+  const prsSideTip =
+    labels[0] === 'PRS'
+      ? undefined
+      : 'Tax savings are reinvested in ' + name + ' at the comparison return each year-end, so the PRS side is labelled ' + labels[0] + '.'
+  headlineRoot.render(<Headline result={r} labels={labels} />)
+  legendRoot.render(<Legend totalLabel={labels[0]} total={r.total} altLabel={labels[1]} alt={r.alt} />)
+  breakdownRoot.render(<Breakdown input={p} result={r} name={name} span={span} labels={labels} prsTip={prsSideTip} />)
+  stmtNotesRoot.render(
+    <StmtNotes
+      count={r.count}
+      amount={p.amount}
+      room={p.room}
+      name={name}
+      prsRate={p.rate}
+      otherRate={p.other}
+      reinvest={p.reinvest}
+      salesCharge={p.load}
+      tradingCosts={Boolean(p.costs)}
+    />
+  )
   const ages = Array.from({ length: p.end - 18 }, (_, i) => i + 18)
   const gaps = ages.map(age => project({ ...p, age }).gap)
   const winners = ages.filter((_, i) => gaps[i] > 0.5)
-  byId('ageNote').textContent = !winners.length
-    ? 'No starting age puts PRS ahead.'
-    : winners.length === ages.length
-      ? 'PRS leads at every starting age.'
-      : winners.length === p.end - winners[0]
-        ? 'Reconsider PRS from age ' + winners[0] + '.'
-        : 'PRS first leads from starting age ' + winners[0] + '.'
   const sample = [...new Set([18, 25, 30, 35, 40, 45, 50, p.age, p.end - 1, ...(winners.length ? [winners[0]] : [])])]
     .filter(a => a < p.end)
     .sort((a, b) => a - b)
-  sweepRoot.render(<AgeSweep age={p.age} end={p.end} gaps={gaps} sample={sample} />)
-  plotRoot.render(<BalanceChart data={r.path} age={p.age} labels={[totalLabel, altLabel]} width={byId('plot').clientWidth} />)
+  sweepRoot.render(<AgeSweep age={p.age} end={p.end} gaps={gaps} sample={sample} labels={labels} />)
+  plotRoot.render(<BalanceChart data={r.path} age={p.age} labels={labels} width={byId('plot').clientWidth} />)
   syncPickers()
 }
 
@@ -259,9 +263,19 @@ byId<HTMLButtonElement>('resetInputs').addEventListener('click', () => {
 })
 byId('funds').addEventListener('input', table)
 
+const scrollTo = (target: Element): void => {
+  const behavior: ScrollBehavior = window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'
+  target.scrollIntoView({ behavior, block: 'start' })
+}
+byId<HTMLButtonElement>('editDetails').addEventListener('click', () => scrollTo(byId<HTMLFormElement>('controls')))
+byId<HTMLButtonElement>('viewResults').addEventListener('click', () => {
+  const hero = document.querySelector<HTMLElement>('.hero')
+  if (hero) scrollTo(hero)
+})
+
 function page(): void {
   const current = ['funds', 'research'].includes(location.hash.slice(1)) ? location.hash.slice(1) : 'calculator'
-  document.querySelectorAll<HTMLElement>('section').forEach(section => (section.hidden = section.id !== current))
+  document.querySelectorAll<HTMLElement>('main > section').forEach(section => (section.hidden = section.id !== current))
   document.querySelectorAll<HTMLAnchorElement>('nav a').forEach(link => link.classList.toggle('active', link.hash === '#' + current))
   if (current === 'calculator') render()
   if (current === 'funds') table()
@@ -280,5 +294,5 @@ window.addEventListener('resize', () => {
   if (!byId('calculator').hidden) render()
 })
 
-etfHistoryRoot.render(<EtfHistoryTable />)
+researchRoot.render(<Research />)
 page()

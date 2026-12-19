@@ -7,6 +7,20 @@ import { funds } from './src/generated/funds.ts'
 import { feeData } from './src/generated/fee-data.ts'
 import { buyOrder, fsmLondon, orderFees, project, required, tax } from './src/model.ts'
 import { etfs, annualised, fxEnds } from './src/etfs.ts'
+import {
+  categoryDispersion,
+  etfSummary,
+  feeSummary,
+  fiveYearDiscrepancies,
+  historicalCohorts,
+  historicalIncomeGaps,
+  modelScenario,
+  monthlyRisk,
+  octoberSnapshot,
+  periodComparisons,
+  reliefExamples,
+  universeSummary
+} from './src/research.ts'
 import type { FeeEntry, FundCategory, FundCosts, NumericFundField, ProjectInput } from './src/types.ts'
 
 const root = path.dirname(fileURLToPath(import.meta.url))
@@ -278,3 +292,113 @@ for (const opts of [
 near(run().prsFees, 32)
 near(run({ years: 'all', otherRoom: 3000 }).altRebates, 18030)
 console.log('Projected gain reconciliation passed.')
+
+const expectPeriods = [
+  { count: 77, ahead: 28, median: 4.53, epf: 6.15 },
+  { count: 74, ahead: 38, median: 6.255, epf: 5.9828 },
+  { count: 56, ahead: 3, median: 1.965, epf: 5.8793 },
+  { count: 54, ahead: 14, median: 4.66, epf: 5.7206 }
+] as const
+periodComparisons.forEach((row, i) => {
+  const expected = expectPeriods[i]
+  assert.equal(row.count, expected.count)
+  assert.equal(row.ahead, expected.ahead)
+  assert.ok(Math.abs(row.prsMedian - expected.median) < 1e-6)
+  assert.ok(Math.abs(row.epf - expected.epf) < 1e-3)
+})
+assert.deepEqual(
+  { count: octoberSnapshot.count, total: octoberSnapshot.total, aboveEpfFiveYear: octoberSnapshot.aboveEpfFiveYear },
+  { count: 57, total: 79, aboveEpfFiveYear: 5 }
+)
+assert.ok(Math.abs(octoberSnapshot.median - 2.73) < 1e-6)
+assert.equal(
+  categoryDispersion.reduce((total, row) => total + row.count, 0),
+  56
+)
+assert.deepEqual(
+  categoryDispersion.map(row => [row.category, row.count]),
+  [
+    ['Aggressive', 11],
+    ['Moderate', 11],
+    ['Cautious', 10],
+    ['Non-core', 24],
+    ['Target Date', 0]
+  ]
+)
+assert.deepEqual(
+  { total: universeSummary.total, zeroSales: universeSummary.zeroSales, maxSales: universeSummary.maxSales },
+  { total: 79, zeroSales: 12, maxSales: 55 }
+)
+assert.deepEqual(universeSummary.evidence, { provider: 63, factsheet: 11, indexed: 4, ppaOnly: 1 })
+assert.deepEqual(
+  { trustee: feeSummary.trusteeCount, expenses: feeSummary.expenseCount, ter: feeSummary.terCount, mer: feeSummary.merCount },
+  { trustee: 68, expenses: 13, ter: 10, mer: 3 }
+)
+assert.deepEqual(
+  reliefExamples.map(row => [row.income, row.saving2026, row.savingLater]),
+  [
+    [38000, 580, 580],
+    [50000, 180, 180],
+    [110000, 750, 720]
+  ]
+)
+assert.ok(Math.abs(modelScenario.matched.total - 36239.82) < 0.01)
+assert.ok(Math.abs(modelScenario.matched.breakEvenRate - 4.706) < 0.001)
+assert.equal(modelScenario.firstLeadAgeMatched, 47)
+assert.equal(modelScenario.firstLeadAgeOctober, 45)
+assert.ok(Math.abs(modelScenario.fivePercent.gap - 2894.33) < 0.01)
+assert.ok(Math.abs(modelScenario.fixedDeposit.gap - 4664.55) < 0.01)
+assert.ok(Math.abs(etfSummary.vwra.usd - 11.18) < 0.01 && Math.abs(etfSummary.vwra.myr - 11.43) < 0.01)
+assert.ok(Math.abs(etfSummary.cspx.usd - 14.11) < 0.01 && Math.abs(etfSummary.cspx.myr - 14.36) < 0.01)
+
+const [summaryHeader, ...summaryRows] = readCsv('results/summary.csv')
+const summary = summaryRows.map(row => Object.fromEntries(summaryHeader.map((key, j) => [key, row[j]])))
+const summaryGap = (start: number, income: number, listed: boolean): number => {
+  const row = summary.find(
+    r => r.start === String(start) && r.timing === 'Dec' && r.income === String(income) && r.listed_charge.toLowerCase() === String(listed)
+  )
+  assert.ok(row, `Missing summary row for ${start}/${income}/${listed}`)
+  return Math.round(Number(row.median_gap_RM))
+}
+for (const row of historicalIncomeGaps) {
+  assert.equal(row.zeroLoad, summaryGap(2012, row.income, false))
+  assert.equal(row.listedCharge, summaryGap(2012, row.income, true))
+}
+for (const row of historicalCohorts) {
+  assert.equal(row.contributed, (2026 - row.start) * 3000)
+  assert.equal(row.gap50Zero, summaryGap(row.start, 50000, false))
+  assert.equal(row.gap50Listed, summaryGap(row.start, 50000, true))
+  assert.equal(row.gap110Zero, summaryGap(row.start, 110000, false))
+  assert.equal(row.gap110Listed, summaryGap(row.start, 110000, true))
+  const count = summary.find(
+    r => r.start === String(row.start) && r.timing === 'Dec' && r.income === '110000' && r.listed_charge.toLowerCase() === 'false'
+  )?.count
+  assert.equal(row.count, Number(count))
+}
+
+const [, ...reconRows] = readCsv('results/reconciliation.csv')
+fiveYearDiscrepancies.forEach(row => {
+  const source = reconRows.find(r => r[1] === row.fund.replace('–', '-'))
+  assert.ok(source, `Missing reconciliation row for ${row.fund}`)
+  assert.ok(Math.abs(Number(source[2]) - row.ppa) < 1e-6)
+  assert.ok(Math.abs(Number(source[3]) - row.rebuilt) < 0.006)
+  assert.ok(Math.abs(Number(source[4]) - row.difference) < 0.006)
+})
+
+const [rollingHeader, ...rollingRows] = readCsv('results/rolling.csv')
+const riskRows = rollingRows
+  .map(row => Object.fromEntries(rollingHeader.map((key, j) => [key, row[j]])))
+  .filter(r => r.id !== 'SSAC' && r.observations_per_year === '12' && r.years === '5' && r.ending === '2025-12')
+assert.equal(riskRows.length, monthlyRisk.funds)
+const riskValues = (key: string): number[] => riskRows.map(r => Number(r[key])).sort((a, b) => a - b)
+const medianOf = (values: number[]): number => {
+  const middle = Math.floor(values.length / 2)
+  return values.length % 2 ? values[middle] : (values[middle - 1] + values[middle]) / 2
+}
+const drawdowns = riskValues('max_drawdown_pct')
+assert.ok(Math.abs(riskValues('volatility_pa_pct')[0] - monthlyRisk.volatilityLow) < 1e-6)
+assert.ok(Math.abs(riskValues('volatility_pa_pct').at(-1)! - monthlyRisk.volatilityHigh) < 1e-6)
+assert.ok(Math.abs(drawdowns[0] - monthlyRisk.drawdownDeep) < 1e-6)
+assert.ok(Math.abs(drawdowns.at(-1)! - monthlyRisk.drawdownShallow) < 1e-6)
+assert.ok(Math.abs(medianOf(drawdowns) - monthlyRisk.drawdownMedian) < 1e-6)
+console.log('Research page data checks passed.')

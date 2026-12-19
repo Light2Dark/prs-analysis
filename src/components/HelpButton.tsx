@@ -7,13 +7,19 @@ interface HelpButtonProps {
   id: string
 }
 
-export function HelpButton({ label, tip, id }: HelpButtonProps) {
+function useHelp() {
   const buttonRef = useRef<HTMLButtonElement>(null)
 
   useEffect(() => {
     if (!buttonRef.current) return
     return bindHelp(buttonRef.current)
   }, [])
+
+  return buttonRef
+}
+
+export function HelpButton({ label, tip, id }: HelpButtonProps) {
+  const buttonRef = useHelp()
 
   return (
     <>
@@ -31,6 +37,21 @@ export function HelpButton({ label, tip, id }: HelpButtonProps) {
           <circle cx="10" cy="10" r="8" />
           <path d="M10 9v5M10 6v.2" />
         </svg>
+      </button>
+      <span role="tooltip" id={id}>
+        {tip}
+      </span>
+    </>
+  )
+}
+
+export function HelpLabel({ label, tip, id }: HelpButtonProps) {
+  const buttonRef = useHelp()
+
+  return (
+    <>
+      <button ref={buttonRef} type="button" className="info label-tip" aria-label={'More about ' + label} aria-describedby={id}>
+        {label}
       </button>
       <span role="tooltip" id={id}>
         {tip}

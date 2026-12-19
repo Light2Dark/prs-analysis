@@ -57,7 +57,7 @@ export function initFundPicker(options: FundPickerOptions): FundPickerController
       ' fund classes with five-year annualised returns through ' +
       period +
       '. Fund returns already reflect management fees. Check the sales charge against your distributor’s quote'
-    byId('fundPeriod').textContent = '5 years to ' + period + ' · annualised'
+    byId('fundPeriod').textContent = 'Annualised return · 5 years to ' + period
     byId('medianReturn').textContent = annualRate(median.value)
     byId('fundMedian').setAttribute('aria-selected', String(selectedFund === 0))
     const custom = selectedFund === -1

@@ -2,9 +2,9 @@ import { etfs, fxEnds, annualised } from '../etfs.ts'
 import { money } from '../format.ts'
 import type { ProjectResult } from '../types.ts'
 
-export function Headline({ result, name }: { result: ProjectResult; name: string }) {
+export function Headline({ result, labels }: { result: ProjectResult; labels: [string, string] }) {
   const tie = Math.abs(result.gap) < 0.5
-  const winner = result.gap > 0 ? 'PRS' : name
+  const winner = result.gap > 0 ? labels[0] : labels[1]
   return (
     <h2 className="big">
       {tie ? (
@@ -22,11 +22,11 @@ export function Legend({ totalLabel, total, altLabel, alt }: { totalLabel: strin
   return (
     <>
       <div>
-        <span>{totalLabel}</span>
+        <span className="legend-label">{totalLabel}</span>
         <b>{money(total)}</b>
       </div>
       <div>
-        <span>{altLabel}</span>
+        <span className="legend-label">{altLabel}</span>
         <b>{money(alt)}</b>
       </div>
     </>
@@ -41,12 +41,12 @@ export function EtfHistoryTable() {
     <table>
       <thead>
         <tr>
-          <th>FX date</th>
-          <th>MYR/USD</th>
-          <th>VWRA USD</th>
-          <th>VWRA MYR</th>
-          <th>CSPX USD</th>
-          <th>CSPX MYR</th>
+          <th scope="col">FX date</th>
+          <th scope="col">MYR/USD</th>
+          <th scope="col">VWRA USD</th>
+          <th scope="col">VWRA MYR</th>
+          <th scope="col">CSPX USD</th>
+          <th scope="col">CSPX MYR</th>
         </tr>
       </thead>
       <tbody>

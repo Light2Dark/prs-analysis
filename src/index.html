@@ -1,10 +1,10 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Is PRS worth it? · Ringgit Lab</title><link rel="stylesheet" href="style.css"></head>
-<body><header><div class="wrap"><a class="brand" href="#calculator"><svg width="32" height="32" viewBox="0 0 32 32" fill="currentColor"><path d="M1 26V15L9 7v19zm11 0V10l8-8v24zm11 0V16l8-8v18z"/></svg>Ringgit Lab</a><nav><a href="#calculator">Calculator</a><a href="#funds">Fund explorer</a><a href="#research">Research</a></nav><span class="badge">MY &nbsp; / &nbsp; 2026</span></div></header>
+<body><header><div class="wrap"><nav><a href="#calculator">Calculator</a><a href="#funds">Fund explorer</a><a href="#research">Research</a></nav><span class="updated">Last updated December 2026</span></div></header>
 <main class="wrap">
 <section id="calculator">
-<div class="intro"><div><h1>Is PRS <em>worth it?</em></h1><p>The Private Retirement Scheme (PRS) is a popular investment option among Malaysians. Regulated by the Securities Commission, it is a long-term retirement savings scheme whose main draw is a personal tax relief of up to RM3,000*. But are the benefits of PRS really worth it compared with other investment vehicles?</p></div></div>
+<div class="intro"><div><h1>Is PRS <em>worth it?</em></h1><p>The Private Retirement Scheme (PRS) provides up to RM3,000 in annual tax relief but does that make it a good deal?</p></div></div>
 <div class="layout">
 <div class="controls-col">
 <form id="controls" class="card">
@@ -22,7 +22,7 @@
 <label>Contribution frequency<select id="frequency"><option value="annual">Annually</option><option value="once">One-time</option></select></label>
 <div class="field"><div class="field-title"><label for="amount" id="amountLabel">Annual contribution</label>
 <button type="button" class="info" aria-label="More about Annual contribution" aria-describedby="amountHelp"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="10" cy="10" r="8"/><path d="M10 9v5M10 6v.2"/></svg></button>
-<span role="tooltip" id="amountHelp"><span id="schedule"></span>PRS contributions and eligible deferred annuity premiums share a yearly tax relief limit of RM3,000</span></div><div class="input">RM<input id="amount" aria-describedby="amountHelp amountNotice" type="number" value="3000" min="10" max="100000"></div><small id="amountNotice" role="status"></small></div>
+<span role="tooltip" id="amountHelp">PRS contributions and eligible deferred annuity premiums share a yearly tax relief limit of RM3,000</span></div><div class="input">RM<input id="amount" aria-describedby="amountHelp amountNotice" type="number" value="3000" min="10" max="100000"></div><small id="amountNotice" role="status"></small></div>
 <label id="untilField">Contribute until<select id="years"><option value="all">Target age</option><option value="window">End of 2030 (current PRS relief)</option><option value="custom">Custom year</option></select></label>
 <label id="yearField" hidden>Last contribution year<select id="lastYear"></select></label>
 <details open><summary>Investment comparison</summary>
@@ -53,7 +53,7 @@
 <input type="number" step=".01" min="0" max="3" id="load" aria-describedby="loadHelp" value="0"></div>
 <div class="field"><div class="field-title"><label for="reinvest"><input type="checkbox" checked id="reinvest"> Reinvest tax savings</label>
 <button type="button" class="info" aria-label="More about reinvesting tax savings" aria-describedby="reinvestHelp"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="10" cy="10" r="8"/><path d="M10 9v5M10 6v.2"/></svg></button>
-<span role="tooltip" id="reinvestHelp">Invest each year’s tax savings at the selected alternative’s return at year-end. Uncheck to treat the savings as spent</span></div></div>
+<span role="tooltip" id="reinvestHelp">Invest each year’s tax savings at the selected alternative’s return at year-end, including any trading costs. Uncheck to treat the savings as spent</span></div></div>
 <div class="field"><div class="field-title"><label for="room">Remaining PRS tax relief (RM)</label>
 <button type="button" class="info" aria-label="More about Remaining PRS tax relief (RM)" aria-describedby="roomHelp"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="10" cy="10" r="8"/><path d="M10 9v5M10 6v.2"/></svg></button>
 <span role="tooltip" id="roomHelp">A deferred annuity is insurance you pay for now to receive regular income later. Enter the RM3,000 annual limit minus eligible premiums and other PRS contributions already counted. For example, if you’ve only used RM1,000 for premiums, enter RM2,000</span></div><input id="room" aria-describedby="roomHelp" type="number" min="0" max="3000" value="3000"></div>
@@ -64,71 +64,51 @@
 </details>
 </details>
 </form>
+<div class="form-footer">
 <button id="resetInputs" type="button"><svg aria-hidden="true" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4v6h6M3.4 10a9 9 0 1 1 1.2 7"/></svg>Reset inputs</button>
+<button id="viewResults" class="mobile-link" type="button">View results</button>
+</div>
 </div>
 <div class="results">
 <article class="card hero" aria-label="Projected results">
 <div id="headline" aria-live="polite"></div>
+<button id="editDetails" class="mobile-link" type="button">Edit details</button>
 <div class="legend" id="legend"></div>
 <div id="plot"></div>
-<div class="gain-summary" aria-label="Projected gains">
-<div id="gainStories"></div>
-</div>
 <div id="breakdown"></div>
 <div class="insights">
-<details><summary>Assumptions and notes</summary><small id="rates"></small><div id="stmtNotes"></div><a class="link" href="#research">Assumptions and sources →</a></details>
-<details><summary>Does starting later help?</summary><p id="ageNote"></p><div id="sweep"></div><small>Each row starts a new account at that age.</small></details>
-<details id="policyResults"><summary>What if tax relief changes?</summary><div id="policies"></div></details>
+<details>
+<summary><span class="insight-title">Assumptions &amp; notes</span></summary>
+<div class="insight-body">
+<div id="stmtNotes"></div>
+<a class="link" href="#research">Full methodology &amp; sources →</a>
+</div>
+</details>
+<details>
+<summary><span class="insight-title">Should I start PRS later?</span></summary>
+<div class="insight-body"><div id="sweep"></div></div>
+</details>
+<details id="policyResults">
+<summary><span class="insight-title">If tax relief ends in 2030</span></summary>
+<div class="insight-body"><div id="policies"></div></div>
+</details>
+<details>
+<summary><span class="insight-title">Hidden drawbacks</span></summary>
+<div class="insight-body">
+<ol class="drawback-list">
+<li><strong>Locked in until 55</strong><span>You can begin <a href="https://www.ppa.my/withdrawals/retirement">normal withdrawals at 55</a>, except for permanent departure, death, disability or serious illness. <a href="https://www.ppa.my/withdrawals">Account B (30%)</a> allows early access for <a href="https://www.ppa.my/withdrawals/housing">housing</a> and <a href="https://www.ppa.my/withdrawals/healthcare">healthcare</a>; general early withdrawals face an 8% tax penalty.</span></li>
+<li><strong>Fees can erode returns</strong><span><a href="https://www.ppa.my/wp-content/uploads/2026/01/Fund-Fees-Table-2.pdf">Sales charges up to 3%, management fees of 1–1.8% p.a.</a>, plus trustee fees and the <a href="https://www.ppa.my/about-prs/important-information/">RM8 annual PPA fee</a> reduce your net return.</span></li>
+</ol>
+</div>
+</details>
 </div></article>
 </div></div></section>
 <section id="funds" hidden><div class="funds-head"><h1>PRS <em>fund explorer</em></h1><p>Taken from <a href="https://www.ppa.my/fund-performance">Morningstar via PPA</a></p><a class="btn" href="funds.csv" download><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></svg>Download CSV</a></div>
 <div class="card"><div class="filters"><label class="search"><svg width="17" height="17" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><input type="search" placeholder="Search fund or provider" aria-label="Search funds" id="query"></label><label class="filter"><span class="filter-name">Provider</span><select id="provider" aria-label="Provider"><option value="">All</option></select></label><label class="filter"><span class="filter-name">Category</span><select id="category" aria-label="Category"><option value="">All</option><option>Aggressive</option><option>Moderate</option><option>Cautious</option><option>Target Date</option><option>Non-core</option></select></label><label class="filter"><span class="filter-name">Mandate</span><select id="type" aria-label="Mandate"><option value="">All</option><option>Shariah</option><option>Conventional</option></select></label></div>
-<div class="scroll" id="fundTableRoot"></div>
+<div id="fundTableRoot"></div>
 <small class="table-notes">Annualised returns through December 2025. Fees reflect the December 2026 review.<br>Click a fund to use its five-year return; greyed-out funds have histories too short to compare.</small></div></section>
-<section id="research" hidden><h1>Behind <em>the numbers</em></h1><div class="card prose" id="notes"><h2>Can tax relief make up for lower returns?</h2>
-<p>Sometimes. Each eligible deposit reduces tax once. A difference in annual returns compounds for every year the money stays invested. The younger investor has more years for the higher return to pull ahead. When PRS earns a similar net return, the upfront saving can put even a young investor ahead.</p>
-<h2>Same dates, different answers</h2>
-<p>These are lump-sum annualised returns through 31 December 2025. Each reporting fund class counts once. EPF uses the geometric mean of conventional dividends. This comparison excludes personal tax relief, individual sales charges and account fees.</p>
-<div class="scroll"><table><thead><tr><th>Period</th><th>PRS median</th><th>EPF</th><th>Beat EPF</th></tr></thead><tbody>
-<tr><td>2025</td><td>4.53%</td><td>6.15%</td><td>28 / 77</td></tr>
-<tr><td>2023–25</td><td>6.26%</td><td>5.98%</td><td>38 / 74</td></tr>
-<tr><td>2021–25</td><td>1.97%</td><td>5.88%</td><td>3 / 56</td></tr>
-<tr><td>2019–25</td><td>4.66%</td><td>5.72%</td><td>14 / 54</td></tr>
-</tbody></table></div>
-<p>The five-year exceptions were Principal PRS Plus Equity A, Public Mutual PRS Equity and RHB Retirement Series Islamic Balanced. The median moves with the mix of available histories. These overlapping windows share market events, and the reports can omit closed funds. Winner counts cannot tell you the odds of beating EPF in the future.</p>
-<p>Sources include the PPA/Morningstar December 2025 reports <a href="https://www.ppa.my/wp-content/uploads/2026/01/All-PRS-Funds-by-category.pdf">by category</a> and <a href="https://www.ppa.my/wp-content/uploads/2026/01/All-PRS-Funds.pdf">by provider</a>, and <a href="https://www.kwsp.gov.my/en/others/resource-centre/dividend">EPF dividend history</a>. Conventional rates for 2019 through 2025 were 5.45%, 5.20%, 6.10%, 5.35%, 5.50%, 6.30% and 6.15%.</p>
-<h2>Testing the age hypothesis</h2>
-<p>Take a resident aged 30 with RM110,000 chargeable income and no unused EPF relief. Pay RM3,000 each year from 2026 through 2030. Assume zero sales charge, a new account and reinvestment of RM750 in 2026 and RM720 each remaining year. At age 55, using the 2021–25 median of 1.965% for PRS and 5.88% EPF, PRS plus savings reaches RM36,240 against RM56,005. The annual PRS return needed to draw level is 4.71%.</p>
-<p>With those same assumptions, PRS leads from starting age 47. Using the later October 2026 PRS median of 2.73% against the same EPF rate shifts that to 45. At 5% PRS, the 30-year-old finishes about RM2,894 ahead. Against a 2.17% deposit, 1.965% PRS plus reinvested savings leads by about RM4,665. Spending the refund removes its contribution to retirement wealth. The benefit of that spending is outside this comparison.</p>
-<h2>What goes into the calculator</h2>
-<p><b>Cash flows.</b> Start with zero balances. Deposit the same amount at the start of each annual period, beginning now in 2026. The first year ends one year from today. Each side receives its tax saving at period end and reinvests it at the alternative rate, with no further relief on that saving. EPF here is a rate proxy for the separate savings balance. Target age means the end of the last growth period. No early withdrawals, employer matching, inflation, future exchange-rate paths or automatic changes to asset allocation are modelled.</p>
-<p><b>Tax.</b> Enter annual chargeable income after all other deductions and reliefs, before the incremental contributions. We use the <a href="https://www.hasil.gov.my/en/individu/kadar-cukai/">LHDN resident schedule labelled YA 2023–25</a> for 2026, confirmed by <a href="https://www.pwc.com/my/en/publications/mtb/personal-income-tax.html">PwC’s YA 2026 table</a>. From 2027 we hold the rates in the <a href="https://www.hasil.gov.my/wp-content/uploads/Spesifikasi-Kaedah-Pengiraan-Berkomputer-PCB-2027.pdf">LHDN 2027 payroll specification</a> constant. We apply the <a href="https://www.hasil.gov.my/media/ld2lnn23/pr-3-2023-taxation-of-a-resident-individual-part-iii-computation-of-income-tax-and-tax-payable.pdf">RM400 individual rebate at or below RM35,000</a>, floored at zero tax. Each saving equals tax before less tax after the deduction. No spouse rebate, joint assessment, zakat, other credits or filing rounding. Check your current assessment before relying on an estimate.</p>
-<p>The <a href="https://www.hasil.gov.my/media/i1lcd0wn/bi-explanatory-notes-for-from-tp1-2026.pdf">RM3,000 cap covers PRS and deferred annuities together</a>. The published <a href="https://www.ppa.my/joining-prs/prs-tax-relief/">extension runs through YA 2030</a>. The default assumes further extensions. Both investments receive the same payments starting in 2026, up to the selected final year or the year before the target age, whichever comes first. Enter the room left after existing claims. The alternative assumes zero incremental relief unless you enter eligible <a href="https://www.kwsp.gov.my/en/member/overview/benefits">EPF relief</a>. Check how mandatory contributions, life insurance and takaful use those limits. EPF room and income stay fixed throughout. The model does not enforce provider minimums or statutory contribution limits.</p>
-<p><b>Fund costs.</b> Amount invested equals contribution divided by one plus the sales rate, less the RM8 annual fee in later contribution years. We assume one provider and no opening charge. Use your actual distributor rate. <a href="https://www.ppa.my/contributions">PPA’s 0.04% NAV fee</a>, management, trustee and other recurring fund costs are assumed embedded in net returns. We use the <a href="https://gladmainnew.morningstar.com/directhelp/Glossary/Performance/Total_Return.htm">Morningstar total return convention</a>. Do not subtract them again. Transfers, switching and exceptional fees are excluded.</p>
-<h2>How comparable are the alternatives?</h2>
-<p><b>EPF</b> presets use the geometric mean of <a href="https://www.kwsp.gov.my/en/others/resource-centre/dividend">EPF’s 2021–2025 annual dividends</a>, rounded to 5.88% for Conventional and 5.65% for Shariah. Your actual credit depends on deposit timing and eligibility. <b>Fixed deposit</b> uses <a href="https://data.bnm.gov.my/nsdp/interest-rates.html">BNM’s October 2026 commercial-bank 12-month rate</a> as a constant renewal assumption. Actual renewal rates change.</p>
-<h2>ETF returns in ringgit</h2>
-<p>Both presets use accumulating USD share classes. Each calendar year’s fund growth factor is multiplied by the closing MYR per USD rate divided by the previous year’s rate. We compound those factors over five years before rounding. FX uses the last available December <a href="https://data.gov.my/data-catalogue/exchangerates_daily_1700">Bank Negara 5pm midpoint</a>. The reference time differs from the fund valuation time.</p>
-<div class="scroll" id="etfHistory"></div>
-<p><b>VWRA</b> · Vanguard FTSE All-World UCITS ETF, IE00BK5BQT80. <a href="https://lt.morningstar.com/1c6qh1t6k9/etfreport/default.aspx?1=1&amp;ClientFund=0&amp;CurrencyId=USD&amp;Id=0P0001I3EL&amp;SecurityToken=0P0001I3EL%5D22%5D0%5DETEXG%24XLON&amp;tab=1">Morningstar USD returns</a> agree at one decimal with <a href="https://fund-docs.vanguard.com/ie00bk5bqt80-en.pdf">Vanguard’s chart</a>. <b>CSPX</b> · iShares Core S&amp;P 500 UCITS ETF, IE00B5BMR087. <a href="https://www.ishares.com/gls-download/literature/fact-sheet/cspx-ishares-core-s-p-500-ucits-etf-fund-fact-sheet-en-gb.pdf?siteEntryPassthrough=true&amp;switchLocale=y">iShares share-class returns</a> match the <a href="https://www.indmoney.com/learn/ucits/ucits-etfs-vs-us-listed-etfs">independent comparison table</a>.</p>
-<p>These historical annualised returns include reinvested income and the effects of fund costs and withholding within each fund. We do not subtract today’s expense ratios again. The calculator projects a constant rate and assumes fractional purchases. It does not replay annual returns or forecast currency movements.</p>
-<p><b>ETF trading costs.</b> VWRA and CSPX use <a href="https://www.fsmone.com.my/funds/research/article-details/327302/london-stock-exchange-lse-is-now-available-on-fsmone">FSMOne Malaysia’s standard London pricing</a>. Each annual or one-time purchase, including a reinvested PRS tax saving, and the final sale cost 0.15% of trade value with a US$20 minimum. The minimum uses the 31 December 2025 reference rate of RM4.061 per US dollar throughout. The <a href="https://connect.fsmone.com.my/lp-etf-rsp">monthly ETF savings plan</a> advertises zero processing fees on purchases and is outside this scenario.</p>
-<p><a href="https://www.fsmone.com.my/etfs/ISHRS-CORE-S-P-500-UCITS-ETF-USD--ACC-/LSE-CSPX">FSMOne’s CSPX order example</a> shows Malaysian stamp duty. We estimate RM1 per RM1,000 or part thereof using the <a href="https://www.moomoo.com/my/support/topic9_136?lang=en-us">foreign ETF schedule</a>. The RM200 cap is an assumption from that schedule, unconfirmed for FSMOne London trades. Purchases fit fees within each cash payment. Payments too small to cover minimum charges stay in cash without interest. Chart points estimate proceeds after a single sale at that age. The model allows fractional units for comparison, even if standard orders require whole units. Small deposits may be insufficient for one unit. FX conversion costs, bid–ask spreads, platform fees and any other levies are excluded. This is an estimate, not a broker quote.</p>
-<p>Risk and liquidity differ. A cautious bond fund and an equity fund can have very different drawdowns. Compare similar allocations in the explorer. <a href="https://www.ppa.my/withdrawals">PRS normally allocates 70% to A and 30% to B</a>. General early withdrawals from B incur an 8% tax penalty on the withdrawal. Specific exceptions apply. Normal retirement access begins at 55. A positive balance difference does not price lost flexibility.</p>
-<h2>Data audit · December 2026</h2>
-<p>Across both dates we compared each fund’s inception date, one-year return and three-, five- and seven-year cumulative and annualised figures between PPA’s category and provider reports. All 894 published return fields and 212 blanks agreed. Both layouts use Morningstar. This checks transcription and coverage. It cannot verify the underlying valuations.</p>
-<p>For fees, 63 entries have provider-hosted evidence, 11 have externally hosted fund factsheets, four have indexed Hong Leong excerpts and RHB i-Allocator has only the PPA fee table. The linked product materials span different dates. We retained the January figures in the CSV and applied nine changes in the explorer.</p>
-<ul><li>Seven Kenanga management fees fell from 1.55% to 1.00% on 1 May 2026. See <a href="https://www.kenangainvestors.com.my/kenanga-oneprs-growth-fund">OnePRS Growth</a> and each fund’s own link.</li>
-<li><a href="https://www.aia-prs.com.my/en/our-product/aia-prs/fees-charges.html">AIA Conservative</a> lists 1.00% management against 1.50% in January.</li>
-<li><a href="https://www.fundsupermart.com.my/fsmone/admin/buy/factsheet/factsheetMYRHBRS01.pdf">RHB Conservative</a> lists a maximum 0.50% sales charge against 1.00% in January.</li></ul>
-<h2>Where sources disagree</h2>
-<p>We kept PPA’s series across all funds. For 23 of 56 entries we compounded the 2021–25 calendar returns in fund factsheets. Four five-year figures differed by over 0.02 percentage points. For AmPRS Class D, Growth was −0.24% versus PPA’s −0.60%, Moderate was 0.18% versus −0.19%, and Tactical Bond was −1.67% versus −1.99%. For <a href="https://www.manulifeim.com.my/content/dam/wam/my/en/funds/factsheet/PRFC-factsheet.pdf">Manulife PRS Asia-Pacific REIT C</a>, the compounded result was −1.66% versus PPA’s +0.30%. Using those four substitutes would leave the median and the number ahead of EPF unchanged.</p>
-<p>At October 2026, AmInvest also shows five-year growth of 2.40% and 2.25% for Growth D and Moderate D against 1.88% and 1.76% in PPA. Principal RetireEasy 2040 A shows 6.92% for one year versus 6.89%. RHB Growth and Moderate agree on three-year cumulative results but differ by 0.01 percentage point annualised. These differences remain unresolved. Review the flags and product links in the explorer before using individual results. These are spot checks of performance, not a full reconstruction from unit prices.</p>
-<p>See the <a href="https://www.ppa.my/wp-content/uploads/2026/11/ALL-PRS-FUNDS-BY-PROVIDER.pdf">October provider report</a>. Some linked fund factsheets roll forward each month.</p>
-<p>The explorer joins all 79 rows of the <a href="https://www.ppa.my/wp-content/uploads/2026/11/ALL-PRS-FUNDS-BY-CATEGORY.pdf">October 2026 PPA report</a> to the <a href="https://www.ppa.my/wp-content/uploads/2026/01/Fund-Fees-Table-2.pdf">January fee table</a>. These represent reported classes, not every sales channel or currently purchasable class. Management fees range from 1% to 1.8%, sales charges from 0% to 3%. RHB Islamic Balance and Balanced were matched as one entry. RHB i-Allocator follows its <a href="https://www.ppa.my/funds/rhb-retirement-series-i-allocator-fund/">Shariah mandate</a> and fee table despite its grouping in the category report.</p>
-<p>Of 79 entries, 57 have five-year figures through October. Their median is 2.73%. The calculator starts with matched five-year periods ending December 2025, using the PRS median of 1.965% and the EPF geometric mean rounded to 5.88%. These are illustrative constant rates. Missing figures stay blank in the <a href="funds.csv" download>local data export</a>. The original reports were accessible through indexed copies. Some PPA PDF links returned error pages during a site change. Check the <a href="https://www.ppa.my/fund-performance">current PPA report page</a> and the provider’s latest disclosure before investing.</p>
-</div></section>
-</main><footer class="wrap">No personal data leaves this page · Updated December 2026</footer>
+<section id="research" hidden><div id="researchRoot"></div></section>
+</main><footer class="wrap">No personal data leaves this page</footer>
 <div popover id="fundMenu" role="dialog" aria-label="Choose a PRS fund">
 <div class="fund-search"><svg width="17" height="17" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><input id="fundSearch" type="search" role="combobox" aria-label="Search fund or provider" aria-controls="fundOptions" aria-expanded="true" aria-autocomplete="list" autocomplete="off" placeholder="Search fund or provider"></div>
 <div id="fundOptions" role="listbox" aria-labelledby="fundPeriod">

@@ -65,6 +65,52 @@ const categoryIcons: Record<string, () => ReactNode> = {
   )
 }
 
+export interface PickerOption {
+  value: string
+  label: string
+}
+
+interface PickerSelectProps {
+  id: string
+  label: string
+  value: string
+  options: PickerOption[]
+  onValueChange: (value: string) => void
+  className?: string
+}
+
+export function PickerSelect({ id, label, value, options, onValueChange, className }: PickerSelectProps) {
+  const selected = options.find(option => option.value === value) ?? options[0]
+  return (
+    <Select.Root value={value} onValueChange={onValueChange}>
+      <Select.Trigger id={id} className={className ? 'picker ' + className : 'picker'} aria-label={label}>
+        <Select.Value>{selected?.label}</Select.Value>
+        <Select.Icon className="picker-icon">
+          <Chevron />
+        </Select.Icon>
+      </Select.Trigger>
+      <Select.Portal>
+        <Select.Content position="popper" sideOffset={5} collisionPadding={10} className="pick-menu">
+          <Select.ScrollUpButton className="pick-scroll">
+            <Chevron up />
+          </Select.ScrollUpButton>
+          <Select.Viewport>
+            {options.map(option => (
+              <Select.Item className="pick-choice" key={option.value} value={option.value} textValue={option.label}>
+                <Select.ItemText>{option.label}</Select.ItemText>
+                <Select.ItemIndicator className="pick-check">✓</Select.ItemIndicator>
+              </Select.Item>
+            ))}
+          </Select.Viewport>
+          <Select.ScrollDownButton className="pick-scroll">
+            <Chevron />
+          </Select.ScrollDownButton>
+        </Select.Content>
+      </Select.Portal>
+    </Select.Root>
+  )
+}
+
 function Dropdown({ field, label }: { field: HTMLSelectElement; label: string }) {
   const id = field.id
   const options = Array.from(field.options)
