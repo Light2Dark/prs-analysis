@@ -6,10 +6,15 @@
 <section id="calculator">
 <div class="intro"><div><h1>Is PRS <em>worth it?</em></h1><p>The Private Retirement Scheme (PRS) is a popular investment option among Malaysians. Regulated by the Securities Commission, it is a long-term retirement savings scheme whose main draw is a personal tax relief of up to RM3,000*. But are the benefits of PRS really worth it compared with other investment vehicles?</p></div></div>
 <div class="layout">
+<div class="controls-col">
 <form id="controls" class="card">
 <h2>Your details</h2>
-<label>Current age <output id="ageText">30</output><input type="range" min="18" max="75" value="30" id="age"></label>
-<label>Compare at age <output id="endText">55</output><input type="range" min="55" max="90" value="55" id="end"></label>
+<div class="age-pair">
+<div><label for="age">Current age</label><div class="input"><input id="age" type="number" inputmode="numeric" min="18" max="75" step="1" value="30"></div></div>
+<div><label for="end">Target age</label><div class="input"><input id="end" type="number" inputmode="numeric" min="55" max="90" step="1" value="55" aria-describedby="ageNotice"></div></div>
+</div>
+<button id="agePreset" type="button" hidden>Retire at 55</button>
+<small id="ageNotice" role="status"></small>
 <div class="field"><div class="field-title"><label for="income">Annual chargeable income</label>
 <button type="button" class="info" aria-label="More about Annual chargeable income" aria-describedby="incomeHelp"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="10" cy="10" r="8"/><path d="M10 9v5M10 6v.2"/></svg></button>
 <span role="tooltip" id="incomeHelp">After other reliefs, before this investment</span></div><div class="input">RM<input id="income" aria-describedby="incomeHelp" type="number" min="0" max="100000000" value="110000"></div></div>
@@ -58,8 +63,9 @@
 <input id="otherRoom" aria-describedby="epfHelp" type="number" min="0" max="7000" value="0"></div>
 </details>
 </details>
-<button id="resetInputs" type="button"><svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4v6h6M3.4 10a9 9 0 1 1 1.2 7"/></svg>Reset inputs</button>
 </form>
+<button id="resetInputs" type="button"><svg aria-hidden="true" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4v6h6M3.4 10a9 9 0 1 1 1.2 7"/></svg>Reset inputs</button>
+</div>
 <div class="results">
 <article class="card hero" aria-label="Projected results">
 <div id="headline" aria-live="polite"></div>
@@ -68,16 +74,17 @@
 <div class="gain-summary" aria-label="Projected gains">
 <div id="gainStories"></div>
 </div>
+<div id="breakdown"></div>
 <div class="insights">
+<details><summary>Assumptions and notes</summary><small id="rates"></small><div id="stmtNotes"></div><a class="link" href="#research">Assumptions and sources →</a></details>
+<details><summary>Does starting later help?</summary><p id="ageNote"></p><div id="sweep"></div><small>Each row starts a new account at that age.</small></details>
 <details id="policyResults"><summary>What if tax relief changes?</summary><div id="policies"></div></details>
-<details><summary>Does starting later help?</summary><p id="ageNote"></p><div id="sweep"></div><small>Each row starts a new account at the age shown. Positive amounts favour PRS.</small></details>
-<details><summary>How the totals are calculated</summary><small id="rates"></small><div id="breakdown"></div><a class="link" href="#research">Assumptions and sources →</a></details>
 </div></article>
 </div></div></section>
-<section id="funds" hidden><h1>PRS <em>fund explorer</em></h1><p>79 fund entries across nine providers · Morningstar via PPA · Returns by period end</p>
-<div class="card"><div class="filters"><select id="period" aria-label="Return period ending"><option value="14">Dec 2025 · EPF match</option><option value="5">Oct 2026</option></select><input type="search" placeholder="Search fund or provider" aria-label="Search funds" id="query"><select id="category" aria-label="Category"><option value="">All categories</option><option>Aggressive</option><option>Moderate</option><option>Cautious</option><option>Target Date</option><option>Non-core</option></select><select id="type" aria-label="Mandate"><option value="">All mandates</option><option>Shariah</option><option>Conventional</option></select><a href="funds.csv" download>Download CSV ↓</a></div>
-<p id="stats"></p><small>Annualised returns through the selected month. Click a fund to use its five-year return and reviewed sales charge. Shorter histories stay separate. Sales charges are listed limits where applicable. Fees reflect the December 2026 review for both periods. Open the source under each fund to check your class and distributor.</small>
-<div class="scroll"><table><thead id="head"></thead><tbody id="body"></tbody></table></div></div></section>
+<section id="funds" hidden><div class="funds-head"><h1>PRS <em>fund explorer</em></h1><p>Taken from <a href="https://www.ppa.my/fund-performance">Morningstar via PPA</a></p><a class="btn" href="funds.csv" download><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></svg>Download CSV</a></div>
+<div class="card"><div class="filters"><label class="search"><svg width="17" height="17" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><input type="search" placeholder="Search fund or provider" aria-label="Search funds" id="query"></label><label class="filter"><span class="filter-name">Provider</span><select id="provider" aria-label="Provider"><option value="">All</option></select></label><label class="filter"><span class="filter-name">Category</span><select id="category" aria-label="Category"><option value="">All</option><option>Aggressive</option><option>Moderate</option><option>Cautious</option><option>Target Date</option><option>Non-core</option></select></label><label class="filter"><span class="filter-name">Mandate</span><select id="type" aria-label="Mandate"><option value="">All</option><option>Shariah</option><option>Conventional</option></select></label></div>
+<div class="scroll" id="fundTableRoot"></div>
+<small class="table-notes">Annualised returns through December 2025. Fees reflect the December 2026 review.<br>Click a fund to use its five-year return; greyed-out funds have histories too short to compare.</small></div></section>
 <section id="research" hidden><h1>Behind <em>the numbers</em></h1><div class="card prose" id="notes"><h2>Can tax relief make up for lower returns?</h2>
 <p>Sometimes. Each eligible deposit reduces tax once. A difference in annual returns compounds for every year the money stays invested. The younger investor has more years for the higher return to pull ahead. When PRS earns a similar net return, the upfront saving can put even a young investor ahead.</p>
 <h2>Same dates, different answers</h2>
@@ -102,7 +109,7 @@
 <p><b>EPF</b> presets use the geometric mean of <a href="https://www.kwsp.gov.my/en/others/resource-centre/dividend">EPF’s 2021–2025 annual dividends</a>, rounded to 5.88% for Conventional and 5.65% for Shariah. Your actual credit depends on deposit timing and eligibility. <b>Fixed deposit</b> uses <a href="https://data.bnm.gov.my/nsdp/interest-rates.html">BNM’s October 2026 commercial-bank 12-month rate</a> as a constant renewal assumption. Actual renewal rates change.</p>
 <h2>ETF returns in ringgit</h2>
 <p>Both presets use accumulating USD share classes. Each calendar year’s fund growth factor is multiplied by the closing MYR per USD rate divided by the previous year’s rate. We compound those factors over five years before rounding. FX uses the last available December <a href="https://data.gov.my/data-catalogue/exchangerates_daily_1700">Bank Negara 5pm midpoint</a>. The reference time differs from the fund valuation time.</p>
-<div class="scroll"><table><thead><tr><th>FX date</th><th>MYR/USD</th><th>VWRA USD</th><th>VWRA MYR</th><th>CSPX USD</th><th>CSPX MYR</th></tr></thead><tbody id="etfHistory"></tbody></table></div>
+<div class="scroll" id="etfHistory"></div>
 <p><b>VWRA</b> · Vanguard FTSE All-World UCITS ETF, IE00BK5BQT80. <a href="https://lt.morningstar.com/1c6qh1t6k9/etfreport/default.aspx?1=1&amp;ClientFund=0&amp;CurrencyId=USD&amp;Id=0P0001I3EL&amp;SecurityToken=0P0001I3EL%5D22%5D0%5DETEXG%24XLON&amp;tab=1">Morningstar USD returns</a> agree at one decimal with <a href="https://fund-docs.vanguard.com/ie00bk5bqt80-en.pdf">Vanguard’s chart</a>. <b>CSPX</b> · iShares Core S&amp;P 500 UCITS ETF, IE00B5BMR087. <a href="https://www.ishares.com/gls-download/literature/fact-sheet/cspx-ishares-core-s-p-500-ucits-etf-fund-fact-sheet-en-gb.pdf?siteEntryPassthrough=true&amp;switchLocale=y">iShares share-class returns</a> match the <a href="https://www.indmoney.com/learn/ucits/ucits-etfs-vs-us-listed-etfs">independent comparison table</a>.</p>
 <p>These historical annualised returns include reinvested income and the effects of fund costs and withholding within each fund. We do not subtract today’s expense ratios again. The calculator projects a constant rate and assumes fractional purchases. It does not replay annual returns or forecast currency movements.</p>
 <p><b>ETF trading costs.</b> VWRA and CSPX use <a href="https://www.fsmone.com.my/funds/research/article-details/327302/london-stock-exchange-lse-is-now-available-on-fsmone">FSMOne Malaysia’s standard London pricing</a>. Each annual or one-time purchase, including a reinvested PRS tax saving, and the final sale cost 0.15% of trade value with a US$20 minimum. The minimum uses the 31 December 2025 reference rate of RM4.061 per US dollar throughout. The <a href="https://connect.fsmone.com.my/lp-etf-rsp">monthly ETF savings plan</a> advertises zero processing fees on purchases and is outside this scenario.</p>
@@ -130,4 +137,4 @@
 <div id="fundList" role="presentation"></div></div>
 <div id="fundPeriod"></div>
 <a id="allFunds" href="#funds"></a></div>
-<script src="funds.js"></script><script src="fee-data.js"></script><script src="fee-panel.js"></script><script src="etfs.js"></script><script src="model.js"></script><script src="chart.js"></script><script src="app.js"></script><script src="providers.js"></script><script src="fund-picker.js"></script></body></html>
+<script src="main.js"></script></body></html>

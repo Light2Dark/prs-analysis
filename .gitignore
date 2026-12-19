@@ -1,5 +1,8 @@
 
 node_modules/
+/previews/
+*.tsbuildinfo
+.eslintcache
 
 __pycache__/
 *.py[cod]

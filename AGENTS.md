@@ -1,0 +1,5 @@
+- Use shadcn & Radix styled components and styling for the UI
+- Ensure high code quality and maintainability.
+- Very minimal comments, code itself should be self-explanatory. Refactor if not.
+- Strong types, don't be lazy with types.
+- Data quality is of utmost importance, ensure logic is correct and data is valid.

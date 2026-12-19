@@ -1,6 +1,6 @@
 # Malaysia PRS source audit · December 2026
 
-Run `python3 audit.py && node test.js && python3 build.py` from the project root. The first command regenerates funds.csv and funds.js from the numeric extracts. The final command embeds the site and CSV in PRS-calculator.html.
+Run `npm run audit && npm test && npm run build` from the project root (or `npm run verify` for the full check). The first command regenerates `funds.csv` and `src/generated/funds.ts` from the numeric extracts. The final command embeds the bundled site and CSV in `PRS-calculator.html`.
 
 ## Scope
 

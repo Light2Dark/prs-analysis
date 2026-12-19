@@ -1,11 +1,42 @@
 {
+  "name": "prs-analysis",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "python3 build.py",
+    "build:check": "python3 build.py --check",
+    "audit": "python3 audit.py",
+    "fees": "python3 fees/build.py",
+    "history": "python3 history/run.py && python3 history/verify.py",
+    "test": "node test.ts",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint .",
+    "format": "prettier --write \"src/**/*.{ts,tsx}\" test.ts eslint.config.mjs tsconfig.json package.json",
+    "format:check": "prettier --check \"src/**/*.{ts,tsx}\" test.ts eslint.config.mjs tsconfig.json package.json",
+    "check": "npm run format:check && npm run lint && npm run typecheck && npm run test",
+    "verify": "npm run check && npm run build:check"
+  },
   "dependencies": {
     "@fontsource-variable/geist": "5.3.1",
     "@fontsource-variable/geist-mono": "5.3.1",
     "@radix-ui/react-select": "2.5.1",
-    "esbuild": "0.28.2",
     "react": "19.3.1",
     "react-dom": "19.3.1",
     "recharts": "3.11.3"
+  },
+  "devDependencies": {
+    "@eslint/js": "10.0.1",
+    "@types/node": "26.6.12",
+    "@types/react": "19.3.3",
+    "@types/react-dom": "19.3.0",
+    "esbuild": "0.28.2",
+    "eslint": "10.15.0",
+    "globals": "17.15.0",
+    "prettier": "3.10.1",
+    "typescript": "6.0.3",
+    "typescript-eslint": "8.73.0"
+  },
+  "engines": {
+    "node": ">=24"
   }
 }
