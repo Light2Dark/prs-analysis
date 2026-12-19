@@ -1,0 +1,80 @@
+ID,PPA_name,Jan_sales,Jan_management,Reviewed_sales,Reviewed_management,Evidence,Source
+1,AHAM PRS Growth,0,1.8,0,1.8,Hosted factsheet,https://www.fsmone.com.my/admin/buy/factsheet/factsheetMYHPRSGF.pdf
+2,AIA PAM-Growth Fund,3,1.5,3,1.5,Provider,https://www.aia-prs.com.my/en/our-product/aia-prs/fees-charges.html
+3,AmPRS - Growth D,3,1.5,3,1.5,Provider,https://www.aminvest.com/docs/aminvestlibraries/funds-docs/offerings/amprs---growth-fund/monthly-fund-factsheet---class-d.pdf?Status=Master
+4,Hong Leong PRS Growth Fund,3,1.5,3,1.5,Provider,https://www.hlam.com.my/pdf/7001/%5BWEB%5D%20IF-FEB%202026%20HL%20PRS%20Growth%20Fund.pdf
+5,Kenanga OnePRS Growth,1.5,1.55,1.5,1,Provider,https://www.kenangainvestors.com.my/kenanga-oneprs-growth-fund
+6,Manulife PRS-Growth A,0,1.8,0,1.8,Provider,https://www.manulifeim.com.my/content/dam/wam/my/en/funds/factsheet/MPGFA-factsheet.pdf
+7,Public Mutual PRS Growth,3,1.5,3,1.5,Provider,https://www.publicmutual.com.my/Product-Highlight?langcode=E&sc=102
+8,RHB Retirement Series - Growth,1,1.5,1,1.5,Hosted factsheet,https://www.fundsupermart.com.my/fsmone/admin/buy/factsheet/factsheetMYRHBRS03.pdf
+9,AHAM Aiiman PRS Shariah Growth,0,1.8,0,1.8,Hosted factsheet,https://www.fsmone.com.my/admin/buy/factsheet/factsheetMYHPRSAF.pdf
+10,Hong Leong PRS Islamic Growth,3,1.5,3,1.5,Provider,https://www.hlam.com.my/pdf/7005/%5BWeb-01%5D%20IF-Apr%202026%20HL%20PRS%20Islamic%20Growth%20Fund.pdf
+11,Kenanga Shariah OnePRS Growth,1.5,1.55,1.5,1,Provider,https://www.kenangainvestors.com.my/kenanga-shariah-oneprs-growth-fund
+12,Manulife Shariah PRS-Growth A,0,1.8,0,1.8,Provider,https://www.manulifeim.com.my/content/dam/wam/my/en/funds/factsheet/MSPGA-factsheet.pdf
+13,Public Mutual PRS Islamic Growth,3,1.5,3,1.5,Provider,https://www.publicmutual.com.my/Product-Highlight?langcode=E&sc=106
+14,AHAM PRS Moderate,0,1.5,0,1.5,Hosted factsheet,https://www.eunittrust.com.my/pdf/Factsheets/002020042026_fs.pdf
+15,AIA PAM-Moderate Fund,3,1.5,3,1.5,Provider,https://www.aia-prs.com.my/en/our-product/aia-prs/fees-charges.html
+16,AmPRS - Moderate D,3,1.5,3,1.5,Provider,https://www.aminvest.com/docs/aminvestlibraries/funds-docs/offerings/amprs---moderate-fund/monthly-fund-factsheet---class-d.pdf?Status=Master
+17,Hong Leong PRS Moderate Fund,3,1.25,3,1.25,Indexed excerpt,https://www.hlam.com.my/funds/prs-moderate-fund/
+18,Kenanga OnePRS Moderate,1.5,1.55,1.5,1,Provider,https://www.kenangainvestors.com.my/kenanga-oneprs-moderate-fund
+19,Manulife PRS-Moderate A,0,1.5,0,1.5,Provider,https://www.manulifeim.com.my/content/dam/wam/my/en/funds/factsheet/MPMFC-factsheet.pdf
+20,Public Mutual PRS Moderate,3,1.25,3,1.25,Provider,https://www.publicmutual.com.my/Product-Highlight?langcode=E&sc=102
+21,RHB Retirement Series - Moderate,1,1.5,1,1.5,Hosted factsheet,https://www.fundsupermart.com.my/fsmone/admin/buy/factsheet/factsheetMYRHBRS02.pdf
+22,AHAM Aiiman PRS Shariah Moderate,0,1.5,0,1.5,Hosted factsheet,https://www.eunittrust.com.my/pdf/Factsheets/002141112025_fs.pdf
+23,Hong Leong PRS Islamic Moderate,3,1.25,3,1.25,Provider,https://www.hlam.com.my/pdf/7006/%5BWEB%5D%20IF-FEB%202026%20HL%20PRS%20Islamic%20Moderate%20Fund.pdf
+24,Kenanga Shariah OnePRS Moderate,1.5,1.55,1.5,1,Provider,https://www.kenangainvestors.com.my/kenanga-shariah-oneprs-moderate-fund
+25,Manulife Shariah PRS-Moderate A,0,1.5,0,1.5,Provider,https://www.manulifeim.com.my/content/dam/wam/my/en/funds/factsheet/MSPMA-factsheet.pdf
+26,Public Mutual PRS Islamic Moderate,3,1.25,3,1.25,Provider,https://www.publicmutual.com.my/Product-Highlight?langcode=E&sc=106
+27,AHAM PRS Conservative,0,1.3,0,1.3,Hosted factsheet,https://www.eunittrust.com.my/pdf/Factsheets/002021072026_fs.pdf
+28,AIA PAM-Conservative Fund,3,1.5,3,1,Provider,https://www.aia-prs.com.my/en/our-product/aia-prs/fees-charges.html
+29,AmPRS - Conservative D,3,1.5,3,1.5,Provider,https://www.aminvest.com/docs/aminvestlibraries/funds-docs/offerings/amprs---conservative-fund/monthly-fund-factsheet---class-d.pdf?Status=Master
+30,Hong Leong PRS Conservative Fund,3,1,3,1,Indexed excerpt,https://www.hlam.com.my/Funds/prs-conservative-fund/
+31,Kenanga OnePRS Conservative,1.5,1.55,1.5,1,Provider,https://www.kenangainvestors.com.my/kenanga-oneprs-conservative-fund
+32,Manulife PRS-Conservative A,0,1.2,0,1.2,Provider,https://www.manulifeim.com.my/content/dam/wam/my/en/funds/factsheet/MPCFA-factsheet.pdf
+33,Public Mutual PRS Conservative,3,1,3,1,Provider,https://www.publicmutual.com.my/Product-Highlight?langcode=E&sc=102
+34,RHB Retirement Series - Conservative,1,1,0.5,1,Hosted factsheet,https://www.fundsupermart.com.my/fsmone/admin/buy/factsheet/factsheetMYRHBRS01.pdf
+35,Principal RetireEasy Income A,3,1.2,3,1.2,Provider,https://www.principal.com.my/en/ac6?page=1
+36,AHAM Aiiman PRS Shariah Conservative,0,1.3,0,1.3,Hosted factsheet,https://www.eunittrust.com.my/pdf/Factsheets/002255012026_fs.pdf
+37,Hong Leong PRS Islamic Conservative,3,1,3,1,Indexed excerpt,https://www.hlam.com.my/funds/hong-leong-prs-islamic-conservative-fund/
+38,Kenanga Shariah OnePRS Conservative,1.5,1.55,1.5,1,Provider,https://www.kenangainvestors.com.my/kenanga-shariah-oneprs-conservative-fund
+39,Manulife Shariah PRS-Conservative A,0,1.2,0,1.2,Provider,https://www.manulifeim.com.my/content/dam/wam/my/en/funds/factsheet/MSPCA-factsheet.pdf
+40,Public Mutual PRS Islamic Conservative,3,1,3,1,Provider,https://www.publicmutual.com.my/Product-Highlight?langcode=E&sc=106
+41,Principal Islamic RetireEasy Income A,3,1.2,3,1.2,Provider,https://www.principal.com.my/en/ai6?page=1
+42,Principal RetireEasy 2030 A,3,1.4,3,1.4,Provider,https://www.principal.com.my/en/act30
+43,Principal RetireEasy 2040 A,3,1.4,3,1.4,Provider,https://www.principal.com.my/en/act40?page=0
+44,Principal RetireEasy 2050 A,3,1.4,3,1.4,Provider,https://www.principal.com.my/en/act50
+45,Principal RetireEasy 2060 A,3,1.4,3,1.4,Provider,https://www.principal.com.my/en/act60
+46,Principal Islamic RetireEasy 2030 A,3,1.4,3,1.4,Provider,https://www.principal.com.my/en/ait30?page=1
+47,Principal Islamic RetireEasy 2040 A,3,1.4,3,1.4,Provider,https://www.principal.com.my/en/ait40
+48,Principal Islamic RetireEasy 2050 A,3,1.4,3,1.4,Provider,https://www.principal.com.my/en/ait50?page=1
+49,Principal Islamic RetireEasy 2060 A,3,1.4,3,1.4,Provider,https://www.principal.com.my/en/ait60
+50,AIA PAM - Dynamic Asia Ex-Japan,3,1.8,3,1.8,Provider,https://www.aia-prs.com.my/en/our-product/aia-prs/fees-charges.html
+51,AIA PAM - Dividend Income Fund,3,1.8,3,1.8,Provider,https://www.aia-prs.com.my/en/our-product/aia-prs/fees-charges.html
+52,AmPRS - Tactical Bond D,2,1,2,1,Provider,https://www.aminvest.com/docs/aminvestlibraries/funds-docs/offerings/amprs---tactical-bond/monthly-fund-factsheet---class-d.pdf?Status=Master
+53,AmPRS - Asia Pacific REITs D,3,1.5,3,1.5,Provider,https://www.aminvest.com/docs/aminvestlibraries/funds-docs/offerings/amprs---asia-pacific-reits/monthly-fund-factsheet---class-d.pdf?Status=Master
+54,Hong Leong PRS Asia Pacific Fund,3,1.8,3,1.8,Indexed excerpt,https://www.hlam.com.my/funds/prs-asia-pacific-fund/
+55,Principal PRS Plus Asia Pac Ex Jpn Eq A,3,1.4,3,1.4,Provider,https://www.principal.com.my/en/ac5-0?page=1
+56,Principal PRS Plus Equity A,3,1.4,3,1.4,Provider,https://www.principal.com.my/en/ac4-0
+57,Principal PRS Plus Conservative A,3,1.4,3,1.4,Provider,https://www.principal.com.my/en/ac1?page=1
+58,Principal PRS Plus Moderate A,3,1.4,3,1.4,Provider,https://www.principal.com.my/en/ac2?page=0
+59,Principal PRS Plus Growth A,3,1.4,3,1.4,Provider,https://www.principal.com.my/sites/default/files/fund-documents/Malaysia%20Site/ms_Principal_PRS_Plus_Growth_-_Class_A_MYR_FFS.pdf
+60,Public Mutual PRS Equity,3,1.6,3,1.6,Provider,https://www.publicmutual.com.my/Product-Highlight?langcode=E&sc=124
+61,Public Mutual PRS Strategic Equity,3,1.6,3,1.6,Provider,https://www.publicmutual.com.my/Product-Highlight?langcode=E&sc=125
+62,Manulife PRS Asia-Pacific REIT C,3,1.75,3,1.75,Provider,https://www.manulifeim.com.my/content/dam/wam/my/en/funds/factsheet/PRFC-factsheet.pdf
+63,RHB Retirement Series - i-Allocator,3,1.5,3,1.5,PPA only,https://www.ppa.my/wp-content/uploads/2026/01/Fund-Fees-Table-2.pdf
+64,AIA PAM-Islamic Moderate Fund,3,1.5,3,1.5,Provider,https://www.aia-prs.com.my/en/our-product/aia-prs/fees-charges.html
+65,AIA PAM Global Islamic Growth,3,1.5,3,1.5,Provider,https://www.aia-prs.com.my/en/our-product/aia-prs/fees-charges.html
+66,AmPRS - Islamic Balanced D,3,1.5,3,1.5,Provider,https://www.aminvest.com/docs/aminvestlibraries/funds-docs/offerings/amprs---islamic-balanced-fund/monthly-fund-factsheet---class-d.pdf?Status=Master
+67,AmPRS - Dynamic Sukuk D,2,1,2,1,Provider,https://www.aminvest.com/docs/aminvestlibraries/funds-docs/offerings/amprs---dynamic-sukuk/monthly-fund-factsheet---class-d.pdf?Status=Master
+68,AmPRS - Islamic Equity D,3,1.5,3,1.5,Provider,https://www.aminvest.com/docs/aminvestlibraries/funds-docs/offerings/amprs---islamic-equity-fund/monthly-fund-factsheet---class-d.pdf?Status=Master
+69,Kenanga OnePRS Shariah Equity Fund,1.5,1.55,1.5,1,Provider,https://www.kenangainvestors.com.my/kenanga-oneprs-shariah-equity-fund
+70,Principal Islamic PRS Plus Asia Pac Ex Jpn Eq A,3,1.4,3,1.4,Provider,https://www.principal.com.my/sites/default/files/fund-documents/Malaysia%20Site/en_Principal_Islamic_PRS_Plus_Asia_Pacific_Ex_Japan_Equity_Fund_PHS.pdf
+71,Principal Islamic PRS Plus Equity A,3,1.4,3,1.4,Provider,https://www.principal.com.my/en/ai4?page=1
+72,Principal Islamic PRS Plus Conservative A,3,1.4,3,1.4,Provider,https://www.principal.com.my/en/ai1
+73,Principal Islamic PRS Plus Moderate A,3,1.4,3,1.4,Provider,https://www.principal.com.my/en/ai2?page=0
+74,Principal Islamic PRS Plus Growth A,3,1.4,3,1.4,Provider,https://www.principal.com.my/en/ai3
+75,Public Mutual PRS Islamic Strategic Equity,3,1.6,3,1.6,Provider,https://www.publicmutual.com.my/Product-Highlight?langcode=E&sc=130
+76,RHB Retirement Series - Islamic Equity,3,1.5,3,1.5,Hosted factsheet,https://www.fsmone.com.my/admin/buy/factsheet/factsheetMYRHBRSIE.pdf
+77,RHB Retirement Series - Islamic Balance,3,1.5,3,1.5,Hosted factsheet,https://www.kenanga.com.my/wp-content/uploads/kenwealth/RRSIB%20FFS.pdf
+78,Manulife Shariah PRS-Global REIT C,3,1.8,3,1.8,Provider,https://www.manulifeim.com.my/content/dam/wam/my/en/funds/factsheet/SPRC-factsheet.pdf
+79,Manulife Shariah PRS-Golden Asia C,3,1.8,3,1.8,Provider,https://www.manulifeim.com.my/content/dam/wam/my/en/funds/product-highlights-sheet/SPGA-product-highlights-sheet.pdf

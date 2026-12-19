@@ -1,0 +1,80 @@
+ID,Name,Start,One,Three_total,Three_pa,Five_total,Five_pa,Seven_total,Seven_pa
+1,AHAM PRS Growth,25/10/2012,0.51,23.93,7.41,5.71,1.12,30.66,3.89
+2,AIA PAM-Growth Fund,16/5/2013,0.66,23.19,7.2,15.36,2.9,48.02,5.76
+3,AmPRS - Growth D,8/4/2013,6.83,23.76,7.37,9.75,1.88,9.59,1.32
+4,Hong Leong PRS Growth Fund,20/12/2022,0.6,15.88,5.03,,,,
+5,Kenanga OnePRS Growth,20/11/2013,3.92,35.94,10.78,23.25,4.27,52.28,6.19
+6,Manulife PRS-Growth A,19/11/2012,7.29,33.61,10.14,19.12,3.56,47.97,5.76
+7,Public Mutual PRS Growth,26/11/2012,6.78,47.19,13.75,14.62,2.77,44.77,5.43
+8,RHB Retirement Series - Growth,18/12/2012,9.84,48.87,14.18,16.31,3.07,20.97,2.76
+9,AHAM Aiiman PRS Shariah Growth,25/10/2012,2.79,25.9,7.98,3.71,0.73,39.61,4.88
+10,Hong Leong PRS Islamic Growth,6/12/2023,13.68,,,,,,
+11,Kenanga Shariah OnePRS Growth,18/8/2016,5.39,26.6,8.18,13.75,2.61,29.65,3.78
+12,Manulife Shariah PRS-Growth A,24/7/2013,13.08,30.9,9.39,24.85,4.54,63.29,7.26
+13,Public Mutual PRS Islamic Growth,26/11/2012,13.87,73.18,20.09,46.57,7.95,110.83,11.24
+14,AHAM PRS Moderate,25/10/2012,1.27,21.4,6.68,6.45,1.26,28.41,3.64
+15,AIA PAM-Moderate Fund,16/5/2013,0.15,19.62,6.15,15.02,2.84,40.42,4.97
+16,AmPRS - Moderate D,8/4/2013,4.84,18.75,5.9,9.1,1.76,8.9,1.22
+17,Hong Leong PRS Moderate Fund,20/12/2022,0.53,13.69,4.37,,,,
+18,Kenanga OnePRS Moderate,20/11/2013,6.45,32.94,9.96,17.88,3.34,50.2,5.98
+19,Manulife PRS-Moderate A,19/11/2012,4.32,25.43,7.85,13.36,2.54,38.78,4.79
+20,Public Mutual PRS Moderate,26/11/2012,25.09,70.52,19.47,52.19,8.76,78.69,8.65
+21,RHB Retirement Series - Moderate,18/12/2012,4.7,35.98,10.79,18.37,3.43,27.07,3.48
+22,AHAM Aiiman PRS Shariah Moderate,1/7/2015,2,18.27,5.75,5,0.98,23.14,3.02
+23,Hong Leong PRS Islamic Moderate,6/12/2023,2.95,,,,,,
+24,Kenanga Shariah OnePRS Moderate,18/8/2016,4.81,25.21,7.78,16.32,3.07,31.22,3.96
+25,Manulife Shariah PRS-Moderate A,24/7/2013,8.6,22.99,7.14,17.99,3.36,51.62,6.13
+26,Public Mutual PRS Islamic Moderate,26/11/2012,0.61,33.6,10.14,12.64,2.41,42.06,5.14
+27,AHAM PRS Conservative,25/10/2012,-0.95,11.46,3.68,8.01,1.55,18.33,2.43
+28,AIA PAM-Conservative Fund,16/5/2013,-0.03,13.56,4.33,15.23,2.88,24.7,3.2
+29,AmPRS - Conservative D,8/4/2013,-0.22,9.13,2.96,11.5,2.2,19.78,2.61
+30,Hong Leong PRS Conservative Fund,20/12/2022,1.53,8.6,2.79,,,,
+31,Kenanga OnePRS Conservative,20/11/2013,1.82,14.51,4.62,6.4,1.25,12.69,1.72
+32,Manulife PRS-Conservative A,19/11/2012,1.05,15.23,4.84,10.75,2.06,17.08,2.28
+33,Public Mutual PRS Conservative,26/11/2012,4.72,19.12,6,21.03,3.89,41.36,5.07
+34,RHB Retirement Series - Conservative,18/12/2012,-0.93,16.31,5.17,16.88,3.17,18.29,2.43
+35,Principal RetireEasy Income A,20/4/2022,2.2,17.39,5.49,,,,
+36,AHAM Aiiman PRS Shariah Conservative,22/11/2022,-2.87,2.55,0.84,,,,
+37,Hong Leong PRS Islamic Conservative,6/12/2023,1.73,,,,,,
+38,Kenanga Shariah OnePRS Conservative,18/8/2016,0.69,12.3,3.94,13.57,2.58,18.94,2.51
+39,Manulife Shariah PRS-Conservative A,24/7/2013,2.94,11.63,3.74,10.82,2.08,17.81,2.37
+40,Public Mutual PRS Islamic Conservative,26/11/2012,-1.63,15.46,4.91,15.25,2.88,30.05,3.83
+41,Principal Islamic RetireEasy Income A,20/4/2022,4.95,18.98,5.96,,,,
+42,Principal RetireEasy 2030 A,23/9/2022,3.82,25.4,7.84,,,,
+43,Principal RetireEasy 2040 A,23/9/2022,6.89,34.7,10.44,,,,
+44,Principal RetireEasy 2050 A,23/9/2022,9.24,43.32,12.75,,,,
+45,Principal RetireEasy 2060 A,23/9/2022,10.01,43.27,12.73,,,,
+46,Principal Islamic RetireEasy 2030 A,23/9/2022,7.58,26.39,8.12,,,,
+47,Principal Islamic RetireEasy 2040 A,23/9/2022,12.06,36.58,10.95,,,,
+48,Principal Islamic RetireEasy 2050 A,23/9/2022,15.72,45.24,13.25,,,,
+49,Principal Islamic RetireEasy 2060 A,23/9/2022,16.84,45.15,13.23,,,,
+50,AIA PAM - Dynamic Asia Ex-Japan,6/10/2023,3.56,,,,,,
+51,AIA PAM - Dividend Income Fund,15/7/2025,2.46,,,,,,
+52,AmPRS - Tactical Bond D,25/11/2013,-2.63,2.78,0.92,-9.76,-2.03,-7.54,-1.11
+53,AmPRS - Asia Pacific REITs D,19/11/2014,-14.48,-4.34,-1.47,-26.01,-5.85,-26.87,-4.37
+54,Hong Leong PRS Asia Pacific Fund,20/12/2022,21.59,25.99,8,,,,
+55,Principal PRS Plus Asia Pac Ex Jpn Eq A,12/11/2012,5.38,34.99,10.52,13.52,2.57,45.5,5.5
+56,Principal PRS Plus Equity A,12/11/2012,22.92,64.2,17.98,53.89,9,77.91,8.58
+57,Principal PRS Plus Conservative A,12/11/2012,1.95,9.04,2.93,11.23,2.15,21.17,2.78
+58,Principal PRS Plus Moderate A,12/11/2012,9.3,29.35,8.96,21.01,3.89,42.55,5.2
+59,Principal PRS Plus Growth A,12/11/2012,10.92,35.21,10.58,13.09,2.49,35.88,4.48
+60,Public Mutual PRS Equity,3/9/2015,5.15,40.81,12.08,29.51,5.31,85.45,9.22
+61,Public Mutual PRS Strategic Equity,3/9/2015,1.92,30.63,9.31,12.9,2.46,44.94,5.45
+62,Manulife PRS Asia-Pacific REIT C,29/11/2019,-9.19,0.86,0.29,-16.99,-3.66,,
+63,RHB Retirement Series - i-Allocator,25/10/2021,10.79,28.43,8.7,,,,
+64,AIA PAM-Islamic Moderate Fund,16/5/2013,0.2,12.24,3.92,5.67,1.11,27.07,3.48
+65,AIA PAM Global Islamic Growth,23/2/2021,9.42,28.16,8.62,24.6,4.5,,
+66,AmPRS - Islamic Balanced D,25/11/2013,-1.11,6,1.96,-4.41,-0.9,18.52,2.46
+67,AmPRS - Dynamic Sukuk D,25/11/2013,-5.27,2.83,0.94,6.8,1.33,5.61,0.78
+68,AmPRS - Islamic Equity D,25/11/2013,-2.21,11.09,3.57,-3.81,-0.77,33.62,4.23
+69,Kenanga OnePRS Shariah Equity Fund,28/10/2014,7.67,34.5,10.38,14.4,2.73,37.37,4.64
+70,Principal Islamic PRS Plus Asia Pac Ex Jpn Eq A,12/11/2012,33.83,51.72,14.91,24.79,4.53,84.34,9.13
+71,Principal Islamic PRS Plus Equity A,12/11/2012,6.99,34.91,10.5,19.36,3.6,14.17,1.91
+72,Principal Islamic PRS Plus Conservative A,12/11/2012,0.21,6.91,2.25,7.31,1.42,16.12,2.16
+73,Principal Islamic PRS Plus Moderate A,12/11/2012,14,36.52,10.93,25.58,4.66,41.8,5.12
+74,Principal Islamic PRS Plus Growth A,12/11/2012,26.46,56.68,16.15,31.47,5.62,52.59,6.22
+75,Public Mutual PRS Islamic Strategic Equity,6/11/2015,31.28,99.26,25.84,64.9,10.52,147.48,13.82
+76,RHB Retirement Series - Islamic Equity,1/9/2016,10.49,37.92,11.31,29.88,5.37,45.52,5.51
+77,RHB Retirement Series - Islamic Balanced,1/9/2016,1.88,28.25,8.65,65.02,10.54,66.23,7.53
+78,Manulife Shariah PRS-Global REIT C,29/11/2019,-0.85,6.4,2.09,-18.14,-3.93,,
+79,Manulife Shariah PRS-Golden Asia C,14/2/2022,-11.76,4.65,1.53,,,,

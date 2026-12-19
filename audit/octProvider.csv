@@ -1,0 +1,80 @@
+Name,Category,Start,One,Three_total,Three_pa,Five_total,Five_pa,Seven_total,Seven_pa
+AHAM PRS Conservative,Core Cautious,25/10/2012,-0.95,11.46,3.68,8.01,1.55,18.33,2.43
+AHAM PRS Moderate,Core Moderate,25/10/2012,1.27,21.4,6.68,6.45,1.26,28.41,3.64
+AHAM PRS Growth,Core Aggressive,25/10/2012,0.51,23.93,7.41,5.71,1.12,30.66,3.89
+AHAM Aiman PRS Shariah Conservative,Core Cautious Shariah,22/11/2022,-2.87,2.55,0.84,,,,
+AHAM Aiman PRS Shariah Moderate,Core Moderate Shariah,1/7/2015,2,18.27,5.75,5,0.98,23.14,3.02
+AHAM Aiman PRS Shariah Growth,Core Aggressive Shariah,25/10/2012,2.79,25.9,7.98,3.71,0.73,39.61,4.88
+AIA PAM-Conservative Fund,Core Cautious,16/5/2013,-0.03,13.56,4.33,15.23,2.88,24.7,3.2
+AIA PAM-Moderate Fund,Core Moderate,16/5/2013,0.15,19.62,6.15,15.02,2.84,40.42,4.97
+AIA PAM-Growth Fund,Core Aggressive,16/5/2013,0.66,23.19,7.2,15.36,2.9,48.02,5.76
+AIA PAM-Islamic Moderate Fund,Non-Core Shariah,16/5/2013,0.2,12.24,3.92,5.67,1.11,27.07,3.48
+AIA PAM Global Islamic Growth,Non-Core Shariah,23/2/2021,9.42,28.16,8.62,24.6,4.5,,
+AIA PAM - Dynamic Asia Ex-Japan,Non-Core,6/10/2023,3.56,,,,,,
+AIA PAM - Dividend Income Fund,Non-Core,15/7/2025,2.46,,,,,,
+AmPRS - Conservative D,Core Cautious,8/4/2013,-0.22,9.13,2.96,11.5,2.2,19.78,2.61
+AmPRS - Moderate D,Core Moderate,8/4/2013,4.84,18.75,5.9,9.1,1.76,8.9,1.22
+AmPRS - Growth D,Core Aggressive,8/4/2013,6.83,23.76,7.37,9.75,1.88,9.59,1.32
+AmPRS - Tactical Bond D,Non-Core,25/11/2013,-2.63,2.78,0.92,-9.76,-2.03,-7.54,-1.11
+AmPRS - Asia Pacific REITs D,Non-Core,19/11/2014,-14.48,-4.34,-1.47,-26.01,-5.85,-26.87,-4.37
+AmPRS - Dynamic Sukuk D,Non-Core Shariah,25/11/2013,-5.27,2.83,0.94,6.8,1.33,5.61,0.78
+AmPRS - Islamic Balanced D,Non-Core Shariah,25/11/2013,-1.11,6,1.96,-4.41,-0.9,18.52,2.46
+AmPRS - Islamic Equity D,Non-Core Shariah,25/11/2013,-2.21,11.09,3.57,-3.81,-0.77,33.62,4.23
+Hong Leong PRS Conservative Fund,Core Cautious,20/12/2022,1.53,8.6,2.79,,,,
+Hong Leong PRS Moderate Fund,Core Moderate,20/12/2022,0.53,13.69,4.37,,,,
+Hong Leong PRS Growth Fund,Core Aggressive,20/12/2022,0.6,15.88,5.03,,,,
+Hong Leong PRS Asia Pacific Fund,Non-Core,20/12/2022,21.59,25.99,8,,,,
+Hong Leong PRS Islamic Conservative,Core Cautious Shariah,6/12/2023,1.73,,,,,,
+Hong Leong PRS Islamic Moderate,Core Moderate Shariah,6/12/2023,2.95,,,,,,
+Hong Leong PRS Islamic Growth,Core Aggressive Shariah,6/12/2023,13.68,,,,,,
+Kenanga OnePRS Conservative,Core Cautious,20/11/2013,1.82,14.51,4.62,6.4,1.25,12.69,1.72
+Kenanga OnePRS Moderate,Core Moderate,20/11/2013,6.45,32.94,9.96,17.88,3.34,50.2,5.98
+Kenanga OnePRS Growth,Core Aggressive,20/11/2013,3.92,35.94,10.78,23.25,4.27,52.28,6.19
+Kenanga OnePRS Shariah Equity Fund,Non-Core Shariah,28/10/2014,7.67,34.5,10.38,14.4,2.73,37.37,4.64
+Kenanga Shariah OnePRS Conservative,Core Cautious Shariah,18/8/2016,0.69,12.3,3.94,13.57,2.58,18.94,2.51
+Kenanga Shariah OnePRS Moderate,Core Moderate Shariah,18/8/2016,4.81,25.21,7.78,16.32,3.07,31.22,3.96
+Kenanga Shariah OnePRS Growth,Core Aggressive Shariah,18/8/2016,5.39,26.6,8.18,13.75,2.61,29.65,3.78
+Manulife PRS-Conservative A,Core Cautious,19/11/2012,1.05,15.23,4.84,10.75,2.06,17.08,2.28
+Manulife PRS-Moderate A,Core Moderate,19/11/2012,4.32,25.43,7.85,13.36,2.54,38.78,4.79
+Manulife PRS-Growth A,Core Aggressive,19/11/2012,7.29,33.61,10.14,19.12,3.56,47.97,5.76
+Manulife PRS Asia-Pacific REIT C,Non-Core,29/11/2019,-9.19,0.86,0.29,-16.99,-3.66,,
+Manulife Shariah PRS-Conservative A,Core Cautious Shariah,24/7/2013,2.94,11.63,3.74,10.82,2.08,17.81,2.37
+Manulife Shariah PRS-Moderate A,Core Moderate Shariah,24/7/2013,8.6,22.99,7.14,17.99,3.36,51.62,6.13
+Manulife Shariah PRS-Growth A,Core Aggressive Shariah,24/7/2013,13.08,30.9,9.39,24.85,4.54,63.29,7.26
+Manulife Shariah PRS-Global REIT C,Non-Core Shariah,29/11/2019,-0.85,6.4,2.09,-18.14,-3.93,,
+Manulife Shariah PRS-Golden Asia C,Non-Core Shariah,14/2/2022,-11.76,4.65,1.53,,,,
+Principal RetireEasy 2030 A,Core Target Date,23/9/2022,3.82,25.4,7.84,,,,
+Principal RetireEasy 2040 A,Core Target Date,23/9/2022,6.89,34.7,10.44,,,,
+Principal RetireEasy 2050 A,Core Target Date,23/9/2022,9.24,43.32,12.75,,,,
+Principal RetireEasy 2060 A,Core Target Date,23/9/2022,10.01,43.27,12.73,,,,
+Principal RetireEasy Income A,Core Cautious,20/4/2022,2.2,17.39,5.49,,,,
+Principal PRS Plus Conservative A,Non-Core,12/11/2012,1.95,9.04,2.93,11.23,2.15,21.17,2.78
+Principal PRS Plus Moderate A,Non-Core,12/11/2012,9.3,29.35,8.96,21.01,3.89,42.55,5.2
+Principal PRS Plus Growth A,Non-Core,12/11/2012,10.92,35.21,10.58,13.09,2.49,35.88,4.48
+Principal PRS Plus Equity A,Non-Core,12/11/2012,22.92,64.2,17.98,53.89,9,77.91,8.58
+Principal PRS Plus Asia Pac Ex Jpn Eq A,Non-Core,12/11/2012,5.38,34.99,10.52,13.52,2.57,45.5,5.5
+Principal Islamic RetireEasy 2030 A,Core Target Date Shariah,23/9/2022,7.58,26.39,8.12,,,,
+Principal Islamic RetireEasy 2040 A,Core Target Date Shariah,23/9/2022,12.06,36.58,10.95,,,,
+Principal Islamic RetireEasy 2050 A,Core Target Date Shariah,23/9/2022,15.72,45.24,13.25,,,,
+Principal Islamic RetireEasy 2060 A,Core Target Date Shariah,23/9/2022,16.84,45.15,13.23,,,,
+Principal Islamic RetireEasy Income A,Core Cautious Shariah,20/4/2022,4.95,18.98,5.96,,,,
+Principal Islamic PRS Plus Conservative A,Non-Core Shariah,12/11/2012,0.21,6.91,2.25,7.31,1.42,16.12,2.16
+Principal Islamic PRS Plus Moderate A,Non-Core Shariah,12/11/2012,14,36.52,10.93,25.58,4.66,41.8,5.12
+Principal Islamic PRS Plus Growth A,Non-Core Shariah,12/11/2012,26.46,56.68,16.15,31.47,5.62,52.59,6.22
+Principal Islamic PRS Plus Equity A,Non-Core Shariah,12/11/2012,6.99,34.91,10.5,19.36,3.6,14.17,1.91
+Principal Islamic PRS Plus Asia Pac Ex Jpn Eq A,Non-Core Shariah,12/11/2012,33.83,51.72,14.91,24.79,4.53,84.34,9.13
+Public Mutual PRS Conservative,Core Cautious,26/11/2012,4.72,19.12,6,21.03,3.89,41.36,5.07
+Public Mutual PRS Moderate,Core Moderate,26/11/2012,25.09,70.52,19.47,52.19,8.76,78.69,8.65
+Public Mutual PRS Growth,Core Aggressive,26/11/2012,6.78,47.19,13.75,14.62,2.77,44.77,5.43
+Public Mutual PRS Equity,Non-Core,3/9/2015,5.15,40.81,12.08,29.51,5.31,85.45,9.22
+Public Mutual PRS Strategic Equity,Non-Core,3/9/2015,1.92,30.63,9.31,12.9,2.46,44.94,5.45
+Public Mutual PRS Islamic Conservative,Core Cautious Shariah,26/11/2012,-1.63,15.46,4.91,15.25,2.88,30.05,3.83
+Public Mutual PRS Islamic Moderate,Core Moderate Shariah,26/11/2012,0.61,33.6,10.14,12.64,2.41,42.06,5.14
+Public Mutual PRS Islamic Growth,Core Aggressive Shariah,26/11/2012,13.87,73.18,20.09,46.57,7.95,110.83,11.24
+Public Mutual PRS Islamic Strategic Equity,Non-Core Shariah,6/11/2015,31.28,99.26,25.84,64.9,10.52,147.48,13.82
+RHB Retirement Series - Conservative,Core Cautious,18/12/2012,-0.93,16.31,5.17,16.88,3.17,18.29,2.43
+RHB Retirement Series - Moderate,Core Moderate,18/12/2012,4.7,35.98,10.79,18.37,3.43,27.07,3.48
+RHB Retirement Series - Growth,Core Aggressive,18/12/2012,9.84,48.87,14.18,16.31,3.07,20.97,2.76
+RHB Retirement Series - Islamic Balanced,Non-Core Shariah,1/9/2016,1.88,28.25,8.65,65.02,10.54,66.23,7.53
+RHB Retirement Series - Islamic Equity,Non-Core Shariah,1/9/2016,10.49,37.92,11.31,29.88,5.37,45.52,5.51
+RHB Retirement Series - i-Allocator,Non-Core Shariah,25/10/2021,10.79,28.43,8.7,,,,
