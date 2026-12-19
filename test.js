@@ -103,3 +103,11 @@ near(single.refunds,750-2*82.22)
 near(single.path.at(-1)[1],single.alt)
 near(run({costs:fsmLondon,amount:50,years:'once'}).alt,50)
 console.log('FSMOne minimum, stamp duty, cash and sale checks passed.')
+for(const opts of [{},{years:'all',policy:'extend',otherRoom:3000},{rate:-10,other:-8,load:3,otherRoom:2000,reinvest:false},{costs:fsmLondon,load:1.5,years:'all'},{costs:fsmLondon,amount:50},{costs,years:'once'}]){
+ const out=run(opts)
+ near(out.paid+out.prsGrowth-out.prsFees+(opts.reinvest===false?0:out.rebates),out.total)
+ near(out.paid+out.altGrowth-out.altFees+(opts.reinvest===false?0:out.altRebates),out.alt)
+}
+near(run().prsFees,32)
+near(run({years:'all',otherRoom:3000}).altRebates,18030)
+console.log('Projected gain reconciliation passed.')

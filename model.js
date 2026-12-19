@@ -42,6 +42,8 @@ function project({costs,age,end,income,amount,room,otherRoom,years,lastYear=2030
   const later=saved(room,true),altLater=saved(otherRoom,true)
   let base=0,refunds=0,alt=0,paid=0,rebates=0,path=[[0,0]]
   let refundCash=0,altCash=0
+  let prsFees=0,altFees=0,altRebates=0,prsGrowth=0,altGrowth=0
+  const custody=(costs?.custody||0)/100
   const orders=new Map()
   function purchase(amount){
     if(!costs?.minimumUSD)return {unitsValue:afterTrade(amount,costs),cash:0}
@@ -52,20 +54,33 @@ function project({costs,age,end,income,amount,room,otherRoom,years,lastYear=2030
   for(let i=0;i<horizon;i++){
     const active=i<count, cash=active?amount:0
     const cost=active&&i>0?fee:0
-    base=(base+cash/(1+load/100)-cost)*(1+rate/100)
+    const invested=cash/(1+load/100)
+    prsFees+=cash-invested+cost
+    prsGrowth+=(base+invested-cost)*rate/100
+    base=(base+invested-cost)*(1+rate/100)
     paid+=cash
     const refund=active&&i<relief?(i?later:saving):0
     rebates+=refund
     const refundOrder=purchase(reinvest?refund:0),altOrder=purchase(cash)
     refundCash+=refundOrder.cash
     altCash+=altOrder.cash
+    // Attribute actual gains separately from account and trading costs.
+    const altDeposit=alt+altOrder.unitsValue
+    const altRefund=active?(i?altLater:altSaving):0
+    altRebates+=altRefund
+    prsGrowth+=refunds*other/100
+    altGrowth+=altDeposit*other/100
+    prsFees+=refunds*(1+other/100)*custody+(reinvest?refund:0)-refundOrder.unitsValue-refundOrder.cash
+    altFees+=altDeposit*(1+other/100)*custody+cash-altOrder.unitsValue-altOrder.cash
     refunds=refunds*growth+refundOrder.unitsValue
-    alt=(alt+altOrder.unitsValue)*growth+(active&&reinvest?(i?altLater:altSaving):0)
+    alt=altDeposit*growth+(reinvest?altRefund:0)
     path.push([base+refundCash+afterTrade(refunds,costs),altCash+afterTrade(alt,costs)])
   }
+  prsFees+=refunds-afterTrade(refunds,costs)
+  altFees+=alt-afterTrade(alt,costs)
   refunds=refundCash+afterTrade(refunds,costs)
   alt=altCash+afterTrade(alt,costs)
-  return {path,base,refunds,alt,paid,rebates,saving,later,altSaving,count,total:base+refunds,gap:base+refunds-alt}
+  return {prsFees,altFees,prsGrowth,altGrowth,altRebates,path,base,refunds,alt,paid,rebates,saving,later,altSaving,count,total:base+refunds,gap:base+refunds-alt}
 }
 function required(p){
   let lo=-99,hi=100

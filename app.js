@@ -33,22 +33,47 @@ function inputs(){
   $('policyField').hidden=!relevant
   return {...p,years,lastYear,policy:relevant?$('policy').value:'current',reinvest:$('reinvest').checked}
 }
+function renderGains(r,reinvest,name){
+ const metrics=[
+  ['Growth',r.prsGrowth,r.altGrowth],
+  [reinvest?'Tax saved':'Tax saved (spent)',r.rebates,r.altRebates],
+  ['Direct fees',r.prsFees,r.altFees]
+ ]
+ // All six bars use the same unit scale. Negative growth extends left of zero.
+ const values=metrics.flatMap(([,a,b])=>[a,b])
+ const min=Math.min(0,...values),max=Math.max(0,...values)
+ const scale=100/Math.max(1,max-min)
+ const labels=['PRS',name]
+ function bar(value,i){
+  const left=(Math.min(0,value)-min)*scale
+  const width=Math.abs(value)*scale
+  return '<div class="gain-bar '+(i?'alt-bar':'prs-bar')+'">'+
+   '<span class="gain-name">'+labels[i]+' </span>'+
+   '<span class="gain-track" aria-hidden="true"><i style="left:'+left+'%;width:'+width+'%"></i></span>'+
+   '<span class="gain-number" data-negative="'+(value<=-.5)+'">'+money(value)+'</span></div>'
+ }
+ $('gainStories').innerHTML='<div class="gain-key" aria-hidden="true"><span>PRS</span><span>'+name+'</span></div>'+
+  metrics.map(([title,a,b])=>'<div class="gain-metric"><h3>'+title+'</h3>'+bar(a,0)+bar(b,1)+'</div>').join('')
+}
 function render(){
  const p=inputs(),r=project(p),name=$('benchmark').value
  const span=r.count===1?'One payment in 2026':r.count+' annual payments from 2026 to '+(2025+r.count)
  $('schedule').textContent=span+' · '+money(r.paid)+' contributed to each option'
- const policyLabel=p.policy==='extend'?'Assumes PRS relief continues after 2030':'PRS relief through 2030'
- const comparison=$('policies')
- comparison.hidden=r.count<=5
- if(!comparison.hidden){
+ const policyLabel=p.policy==='extend'?'Assumes PRS relief continues after 2030':'PRS relief ends in 2030'
+ const row=(k,v)=>'<div class="row"><span>'+k+'</span><b>'+v+'</b></div>'
+ const tie=gap=>Math.abs(gap)<.5
+ const winner=gap=>gap>0?'PRS':name
+ const showPolicy=r.count>5 && r.later>0
+ $('policyResults').hidden=!showPolicy
+ if(showPolicy){
   const outcome=(policy,title)=>{
-   const result=project({...p,policy})
-   const lead=Math.abs(result.gap)<.5?'Even':(result.gap>0?'PRS':name)+' by '+money(Math.abs(result.gap))
-   return '<div class="row"><span>'+title+(policy===p.policy?' · selected':'')+'</span><b>'+lead+'</b></div>'
+   const result=policy===p.policy?r:project({...p,policy})
+   const lead=tie(result.gap)?'Even':winner(result.gap)+' by '+money(Math.abs(result.gap))
+   return row(title+(policy===p.policy?' (selected)':''),lead)+
+    '<small>'+money(result.rebates)+' in PRS tax savings before growth</small>'
   }
-  comparison.innerHTML='<h2>At age '+p.end+' under each policy</h2>'+
-   outcome('current','Relief through 2030')+outcome('extend','Assumed extension')+
-   '<small>PRS tax savings before growth · '+money(project({...p,policy:'current'}).rebates)+' through 2030 vs '+money(project({...p,policy:'extend'}).rebates)+' with extension</small>'
+  $('policies').innerHTML=outcome('current','Relief through 2030')+outcome('extend','Relief extended')+
+   '<p>'+(p.reinvest?'Both scenarios keep the same contribution schedule.':'Tax savings are spent, so the projected balances stay the same.')+'</p>'
  }
  const excess=p.amount-3000
  $('amountNotice').textContent=excess>0
@@ -66,24 +91,36 @@ function render(){
  $('otherHelp').textContent='Annual returns in MYR · '+(p.other===presets[name]?{EPF:'EPF Conventional 2021–25 geometric mean','EPF Shariah':'EPF Shariah 2021–25 geometric mean',FD:'BNM October 2026. Assumes 12-month fixed deposits held to maturity and renewed annually at the same rate. Early withdrawals may result in forfeited interest',VWRA:'VWRA 2021–25 annualised return before trading costs',CSPX:'CSPX 2021–25 annualised return before trading costs',Custom:'Illustrative rate'}[name]:'Custom alternative rate')
  renderFees(p,name,r.count)
  if(p.costs)$('rates').textContent+=' · FSMOne standard London order estimates'
- const win=r.gap>=0, leader=win?'PRS':name
- $('headline').innerHTML='<div class="eyebrow">Projected difference at age '+p.end+'</div><div class="big '+(win?'gain':'loss')+'">'+(Math.abs(r.gap)<.5?'Even to the nearest RM':leader+' leads by '+money(Math.abs(r.gap)))+'</div><p>'+r.count+' payment'+(r.count===1?'':'s')+' of '+money(p.amount)+' from 2026 · '+(p.end-p.age)+ ' years of growth · Tax savings '+(p.reinvest?'reinvested':'spent')+(r.count>5?' · '+policyLabel:'')+'</p>'
- const metric=(label,val)=>'<div>'+label+'<b>'+val+'</b></div>'
- $('legend').innerHTML=metric(p.reinvest?'PRS + tax savings':'PRS',money(r.total))+metric(name,money(r.alt))
- $('metrics').innerHTML=metric('PRS tax saved in 2026',money(r.saving))+metric('PRS return needed',pct(required(p)))+metric('Total contributed',money(r.paid))
- const row=(k,v)=>'<div class="row"><span>'+k+'</span><b>'+v+'</b></div>'
- $('breakdown').innerHTML=row('2026 tax before investment',money(tax(p.income)))+row('2026 tax with PRS relief',money(tax(p.income)-r.saving))+row('Potential annual saving from 2027 while eligible',money(r.later))+row('Total PRS tax saved before growth',money(r.rebates))+row('PRS fund at '+p.end,money(r.base))+row('Reinvested PRS savings at '+p.end,money(r.refunds))+row(name+' incl. reinvested savings',money(r.alt))+'<small>Break-even is the annual net PRS return needed to match '+name+'.</small>'
+ const totalLabel=p.reinvest&&r.rebates>0?'PRS + tax savings':'PRS'
+ const altLabel=p.reinvest&&(r.altSaving>0||(r.count>1&&r.altLater>0))?name+' + tax savings':name
+ const result=tie(r.gap)?'Even to the nearest RM':winner(r.gap)+' leads by <span class="'+(r.gap>0?'gain':'loss')+'">'+money(Math.abs(r.gap))+'</span>'
+ $('headline').innerHTML='<h2 class="big">'+result+'</h2>'+
+  '<p>'+money(r.paid)+' contributed to each option'+(showPolicy?' · '+policyLabel:'')+'</p>'
+ const balance=(label,value)=>'<div><span>'+label+'</span><b>'+money(value)+'</b></div>'
+ $('legend').innerHTML=balance(totalLabel,r.total)+balance(altLabel,r.alt)
+ renderGains(r,p.reinvest,name)
+ $('breakdown').innerHTML=row(span,money(p.amount)+' each')+
+  row('Tax savings',p.reinvest?'Reinvested in '+name:'Spent')+
+  row('2026 tax before investment',money(tax(p.income)))+
+  row('2026 tax with PRS relief',money(tax(p.income)-r.saving))+
+  row('PRS tax saved in 2026',money(r.saving))+
+  (r.count>1?row('Annual saving from 2027 while eligible',money(r.later)):'')+
+  row('Total PRS tax saved before growth',money(r.rebates))+
+  row('PRS fund at age '+p.end,money(r.base))+
+  (p.reinvest?row('Reinvested PRS tax savings at age '+p.end,money(r.refunds)):'')+
+  row(altLabel+' at age '+p.end,money(r.alt))
  if(p.costs){
   const gross=project({...p,costs:null})
   $('breakdown').insertAdjacentHTML('beforeend',row('Investor costs and lost growth on '+name,money(gross.alt-r.alt))+row('Investor costs and lost growth on PRS savings',money(gross.refunds-r.refunds)))
  }
+ $('breakdown').insertAdjacentHTML('beforeend','<small>Earnings include any growth on reinvested tax savings and already reflect fund expenses. Direct fees are deducted separately.</small>')
  const ages=Array.from({length:p.end-18},(_,i)=>i+18), gaps=ages.map(age=>project({...p,age}).gap)
  const winners=ages.filter((a,i)=>gaps[i]>.5)
  $('ageNote').textContent=!winners.length?'No tested starting age gives PRS a lead above RM0.50.':winners.length===ages.length?'PRS leads at every tested starting age.':winners.length===p.end-winners[0]?'PRS takes the lead for starting ages '+winners[0]+' to '+(p.end-1)+'.':'The first tested age where PRS leads is '+winners[0]+'. The advantage varies with age.'
  const sample=[...new Set([18,25,30,35,40,45,50,p.age,p.end-1,...(winners.length?[winners[0]]:[])])].filter(a=>a<p.end).sort((a,b)=>a-b)
  const max=Math.max(1,...gaps.map(Math.abs))
  $('sweep').innerHTML=sample.map(a=>'<div class="row '+(gaps[a-18]>=0?'gain':'loss')+'"><span>Age '+a+'</span><div class="bar"><i style="width:'+100*Math.abs(gaps[a-18])/max+'%"></i></div><b>'+money(gaps[a-18])+'</b></div>').join('')
- chart(r.path,p.age,name)
+ chart(r.path,p.age,[totalLabel,altLabel])
  window.syncPickers?.()
 }
 function table(){

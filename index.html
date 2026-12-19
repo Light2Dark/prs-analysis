@@ -61,12 +61,18 @@
 <button id="resetInputs" type="button"><svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4v6h6M3.4 10a9 9 0 1 1 1.2 7"/></svg>Reset inputs</button>
 </form>
 <div class="results">
-<article class="card hero"><div id="headline" aria-live="polite"></div>
-<small id="rates"></small><div class="legend" id="legend"></div>
-<div id="plot"></div><div id="tip">Age (years) · Balances in RM</div>
-<div class="metrics" id="metrics"></div><div id="policies"></div></article>
-<article class="card"><h2>Does starting later help?</h2><p id="ageNote"></p><div id="sweep"></div><small>Difference at your target age. Green favours PRS. Each row starts a new account at the age shown.</small></article>
-<article class="card"><h2>Where the money goes</h2><div id="breakdown"></div><p><a href="#research">Check assumptions and sources →</a></p></article>
+<article class="card hero" aria-label="Projected results">
+<div id="headline" aria-live="polite"></div>
+<div class="legend" id="legend"></div>
+<div id="plot"></div>
+<div class="gain-summary" aria-label="Projected gains">
+<div id="gainStories"></div>
+</div>
+<div class="insights">
+<details id="policyResults"><summary>What if tax relief changes?</summary><div id="policies"></div></details>
+<details><summary>Does starting later help?</summary><p id="ageNote"></p><div id="sweep"></div><small>Each row starts a new account at the age shown. Positive amounts favour PRS.</small></details>
+<details><summary>How the totals are calculated</summary><small id="rates"></small><div id="breakdown"></div><a class="link" href="#research">Assumptions and sources →</a></details>
+</div></article>
 </div></div></section>
 <section id="funds" hidden><h1>PRS <em>fund explorer</em></h1><p>79 fund entries across nine providers · Morningstar via PPA · Returns by period end</p>
 <div class="card"><div class="filters"><select id="period" aria-label="Return period ending"><option value="14">Dec 2025 · EPF match</option><option value="5">Oct 2026</option></select><input type="search" placeholder="Search fund or provider" aria-label="Search funds" id="query"><select id="category" aria-label="Category"><option value="">All categories</option><option>Aggressive</option><option>Moderate</option><option>Cautious</option><option>Target Date</option><option>Non-core</option></select><select id="type" aria-label="Mandate"><option value="">All mandates</option><option>Shariah</option><option>Conventional</option></select><a href="funds.csv" download>Download CSV ↓</a></div>
