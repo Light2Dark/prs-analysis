@@ -2165,13 +2165,16 @@ select,
 	line-height: 1.62;
 }
 .report-section {
-	padding: 32px 0 4px;
+	padding: 32px 0;
 	border-top: 1px solid var(--line);
 	scroll-margin-top: 24px;
 }
 .report-section:first-child {
 	padding-top: 26px;
 	border-top: none;
+}
+.report-section:last-child {
+	padding-bottom: 0;
 }
 .report h2 {
 	margin: 0 0 12px;

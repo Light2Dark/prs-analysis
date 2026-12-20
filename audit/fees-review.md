@@ -2,6 +2,12 @@
 
 The register covers 79 reporting entries. IDs, names, sales and management values were compared with the local fee extract and calculator input CSV. All 79 sales and management pairs agree across those files. All IDs align. The sole name difference is the documented RHB Islamic Balance/Balanced alias for ID 77. This verifies propagation of the transcriptions.
 
+## Changes applied after review
+
+The register now includes Hong Leong’s redemption, eligible switching, provider transfer and trustee terms for all seven classes. The scheme disclosures state a 0.04% trustee ceiling. The Manulife Shariah PRS Growth Class A listing now includes the fund-wide 1.88% TER for the year ended 31 August 2026. The Principal minimum is labelled as published, with its applicability flagged. The RHB i-Allocator display identifies the January 2026 transcription and flags current terms as unverified.
+
+The coverage counts below describe the register at the start of the review.
+
 ## Evidence coverage
 
 All 69 distinct fee URLs and 13 expense URLs were fetched. Of 82 requests, 57 returned HTTP 200, 24 returned HTTP 403, and one returned HTTP 404. The 403 responses cover all seven Hong Leong and seven Kenanga fee links, nine Manulife fee links and one Manulife expense link. The 404 response is the January PPA table used for row 63. The 45 fee URLs returning 200 cover 55 rows. Downloaded fee disclosures were reviewed for AHAM, AIA, AmInvest, Principal, Public Mutual and RHB. Indexed official material supplied targeted confirmations for Hong Leong, Kenanga and Manulife. The 55 downloaded rows do not represent a complete independent verification of every fee field. [January PPA table](https://www.ppa.my/wp-content/uploads/2026/01/Fund-Fees-Table-2.pdf)

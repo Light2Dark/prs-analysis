@@ -19,16 +19,11 @@ set_terms([3,16,29,52,53,66,68],.04,'maximum',exit=nil)
 set_terms([67],.04,'maximum',exit='Up to 1% of class NAV per unit, credited to fund')
 hong_leong_switch='Nil for eligible switches within Hong Leong PRS'
 for ids,source in [
-    ([4,17,30],'https://www.hlam.com.my/pdf/7001/PRS_DD_Conventional.pdf#page=41'),
+    ([4,17,30,54],'https://www.hlam.com.my/pdf/7001/PRS_DD_Conventional.pdf#page=41'),
     ([10,23,37],'https://www.hlam.com.my/pdf/7006/PRS_DD_Islamic.pdf#page=18'),
 ]:
     for i in ids:
-        register[i].update(redemption=nil,switching=hong_leong_switch,provider_transfer=cap,transaction_source=source)
-for i in [4,10,23]:
-    register[i].update(trustee_pct_pa=.04,trustee_basis='maximum')
-for i in [30,37,54]:
-    register[i].update(trustee_pct_pa=.04,trustee_basis='stated')
-register[54].update(redemption=nil,switching=hong_leong_switch)
+        register[i].update(trustee_pct_pa=.04,trustee_basis='maximum',redemption=nil,switching=hong_leong_switch,provider_transfer=cap,transaction_source=source)
 for ids,pct in [([5,18,31,69],.015),([11,24,38],.02)]:
     set_terms(ids,pct,minimum=6000,exit=nil,switch=nil,transfer=rm,notes='Management rate effective 1 May 2026')
 for ids,pct in [([6,19,32],.04),([12,25,39],.025)]:
@@ -54,7 +49,7 @@ for path,metric in [('history/expenses.csv','TER'),('history/rhb_expenses.csv','
 assert list(register)==list(range(1,80))
 assert all(r['source'].startswith('https://') for r in register.values())
 with (root/'fees/funds.csv').open('w',newline='') as f:
-    writer=csv.DictWriter(f,fieldnames=list(register[1]))
+    writer=csv.DictWriter(f,fieldnames=list(register[1]),lineterminator="\n")
     writer.writeheader()
     writer.writerows(register.values())
 for field in ['sales_pct','management_pct_pa','trustee_pct_pa','redemption','switching','provider_transfer','expense_pct']:

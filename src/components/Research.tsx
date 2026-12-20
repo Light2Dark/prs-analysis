@@ -584,8 +584,8 @@ export function Research() {
               <h2>Sources</h2>
               <p>
                 The projection starts in 2026 with fixed annual chargeable income. It uses the announced 2027 resident tax bands for later
-                years and defaults to confirmed PRS relief through 2030. Extending relief beyond 2030 is optional.{' '}
-                <a href="https://www.ppa.my/joining-prs/prs-tax-relief/">PPA tax relief</a>
+                years. By default, it assumes PRS relief continues beyond 2030. Select the confirmed-policy option to stop PRS relief after
+                2030. <a href="https://www.ppa.my/joining-prs/prs-tax-relief/">PPA tax relief</a>
               </p>
               <div className="sources-grid">
                 <div className="source-group">

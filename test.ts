@@ -135,6 +135,16 @@ feeRows.forEach((row, i) => {
   if (fee.expense_pct) assert.equal(generated.expense_pct, fee.expense_pct)
 })
 assert.equal(Object.keys(feeData).length, 79)
+for (const id of [4, 10, 17, 23, 30, 37, 54]) {
+  const fee = feeData[id]
+  assert.equal(fee.trustee_pct_pa, '0.04')
+  assert.equal(fee.trustee_basis, 'maximum')
+  assert.equal(fee.redemption, 'Nil')
+  assert.equal(fee.provider_transfer, 'Up to RM25 per request')
+  assert.match(fee.transaction_source, /^https:\/\/www\.hlam\.com\.my\//)
+}
+assert.equal(feeData[12].expense_pct, '1.88')
+assert.equal(feeData[12].expense_period_end, '2026-08-31')
 const [sharedHeader, ...sharedRows] = readCsv('fees/shared.csv')
 assert.ok(sharedHeader.includes('source'))
 assert.ok(sharedRows.length > 0 && sharedRows.every(row => /^https:\/\//.test(row[sharedHeader.indexOf('source')])))
@@ -339,7 +349,7 @@ assert.deepEqual(
     ter: expenses.filter(row => row.expense_metric === 'TER').length,
     mer: expenses.filter(row => row.expense_metric === 'MER').length
   },
-  { trustee: 71, expenses: 14, ter: 11, mer: 3 }
+  { trustee: 72, expenses: 14, ter: 11, mer: 3 }
 )
 assert.deepEqual(
   [38000, 50000, 60000].map(income => [income, tax(income) - tax(income - 3000), tax(income, true) - tax(income - 3000, true)]),
