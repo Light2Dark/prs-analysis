@@ -665,11 +665,11 @@ export function Research() {
                   <h3>ETFs and trading costs</h3>
                   <ul>
                     <li>
-                      <strong>VWRA</strong>:{' '}
-                      <a href="https://lt.morningstar.com/1c6qh1t6k9/etfreport/default.aspx?1=1&amp;ClientFund=0&amp;CurrencyId=USD&amp;Id=0P0001I3EL&amp;SecurityToken=0P0001I3EL%5D22%5D0%5DETEXG%24XLON&amp;tab=1">
-                        Morningstar USD returns
+                      <strong>VWRA</strong>: the{' '}
+                      <a href="https://fund-docs.vanguard.com/FTSE_All-World_UCITS_ETF_USD_Accumulating_9679_INT_OFF_ETF_EN.pdf">
+                        Vanguard factsheet
                       </a>{' '}
-                      and the <a href="https://fund-docs.vanguard.com/ie00bk5bqt80-en.pdf">Vanguard chart</a>.
+                      and <a href="https://fund-docs.vanguard.com/ie00bk5bqt80-en.pdf">KIID</a>.
                     </li>
                     <li>
                       <strong>CSPX</strong>: the{' '}
@@ -688,6 +688,18 @@ export function Research() {
                     </li>
                     <li>
                       <a href="https://www.moomoo.com/my/support/topic9_136?lang=en-us">Foreign ETF stamp duty schedule</a>.
+                    </li>
+                  </ul>
+                </div>
+                <div className="source-group">
+                  <h3>Commentary</h3>
+                  <ul>
+                    <li>
+                      <strong>The Wealth Meta</strong>:{' '}
+                      <a href="https://thewealthmeta.com/one-step-closer-to-mastering-compound-interest/">
+                        One step closer to mastering compound interest
+                      </a>
+                      . Argues that long-term compounding and fee drag outweigh PRS tax relief when compared with index funds.
                     </li>
                   </ul>
                 </div>
