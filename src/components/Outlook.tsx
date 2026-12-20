@@ -118,8 +118,27 @@ interface AgeSweepProps {
 
 export function AgeSweep({ age, end, gaps, sample, labels }: AgeSweepProps) {
   const max = Math.max(1, ...gaps.map(Math.abs))
+  let firstLead = -1
+  let lastLoss = -1
+  gaps.forEach((gap, i) => {
+    if (gap > 0.5 && firstLead < 0) firstLead = i
+    if (gap < -0.5) lastLoss = i
+  })
+  const sweepNote =
+    firstLead < 0 ? (
+      labels[1] + ' leads at every starting age, so you should reconsider starting PRS.'
+    ) : lastLoss < 0 ? (
+      labels[0] + ' never trails, so no starting age calls for reconsidering.'
+    ) : lastLoss < firstLead ? (
+      <>
+        You should reconsider PRS by <strong>age {lastLoss + 18}</strong>.
+      </>
+    ) : (
+      'You should reconsider when ' + labels[1] + ' leads at your starting age.'
+    )
   return (
     <>
+      <p className="sweep-note">{sweepNote}</p>
       <div className="sweep-legend">
         <span className="gain">
           <i />
@@ -139,10 +158,7 @@ export function AgeSweep({ age, end, gaps, sample, labels }: AgeSweepProps) {
           const value = even ? 'Even' : (gap > 0 ? '+' : '') + money(gap)
           return (
             <div className={'row ' + tone + (a === age ? ' is-current' : '')} key={a}>
-              <span className="sweep-age">
-                Age {a}
-                {a === age ? ' · you' : ''}
-              </span>
+              <span className="sweep-age">Age {a}</span>
               <div className="bar">
                 <i style={{ width: (100 * Math.abs(gap)) / max + '%' }} />
               </div>

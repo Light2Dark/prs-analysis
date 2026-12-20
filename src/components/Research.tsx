@@ -5,6 +5,7 @@ import {
   categoryDispersion,
   etfSummary,
   feeSummary,
+  featuredBacktest,
   fiveYearDiscrepancies,
   historicalBenchmarks,
   historicalCohorts,
@@ -19,13 +20,14 @@ import {
 import { EtfHistoryTable } from './Header.tsx'
 
 const contents = [
-  { id: 'trade-off', number: '01', title: 'The trade-off' },
-  { id: 'returns', number: '02', title: 'Market evidence' },
-  { id: 'history', number: '03', title: 'Historical backtest' },
-  { id: 'model', number: '04', title: 'The calculator' },
-  { id: 'benchmarks', number: '05', title: 'Benchmarks and costs' },
-  { id: 'audit', number: '06', title: 'Data audit' },
-  { id: 'sources', number: '07', title: 'Sources' }
+  { id: 'what-is-prs', number: '01', title: 'What is PRS?' },
+  { id: 'trade-off', number: '02', title: 'The trade-off' },
+  { id: 'returns', number: '03', title: 'Market evidence' },
+  { id: 'history', number: '04', title: 'Historical backtest' },
+  { id: 'model', number: '05', title: 'The calculator' },
+  { id: 'benchmarks', number: '06', title: 'Benchmarks and costs' },
+  { id: 'audit', number: '07', title: 'Data audit' },
+  { id: 'sources', number: '08', title: 'Sources' }
 ] as const
 
 const fixed = (value: number, digits = 2): string => {
@@ -123,7 +125,6 @@ export function Research() {
   const fiveYear = periodComparisons[2]
   const threeYear = periodComparisons[1]
   const sevenYear = periodComparisons[3]
-  const topIncome = historicalIncomeGaps[historicalIncomeGaps.length - 1]
   const fiveYearExceptions = [
     'RHB Retirement Series – Islamic Balanced',
     'Public Mutual PRS Equity',
@@ -143,9 +144,9 @@ export function Research() {
       body: `Across ${universeSummary.providers} providers.`
     },
     {
-      label: 'Backtest at RM110,000',
-      value: deltaMoney(topIncome.zeroLoad),
-      body: `Median 2012–2025 gap against EPF with reinvested relief and no sales charge. Listed charges cut it to ${deltaMoney(topIncome.listedCharge)}.`
+      label: `Backtest at ${reliefIncome(featuredBacktest.income)}`,
+      value: deltaMoney(featuredBacktest.zeroLoad),
+      body: `Median 2012–2025 gap against EPF with reinvested relief and no sales charge. Listed charges cut it to ${deltaMoney(featuredBacktest.listedCharge)}.`
     },
     {
       label: 'Risk spread',
@@ -196,8 +197,81 @@ export function Research() {
 
         <div className="research-main">
           <article className="card report" id="notes">
+            <section className="report-section research-intro" id="what-is-prs">
+              <h2>What is PRS?</h2>
+              <p className="section-lede">
+                The Private Retirement Scheme (PRS) is a voluntary retirement investment scheme regulated by Securities Commission Malaysia.
+                Eligible contributions qualify for up to RM3,000 in annual tax relief through YA 2030.{' '}
+                <a href="https://www.ppa.my/about-prs">PPA overview</a>
+              </p>
+
+              <figure className="prs-split">
+                <figcaption>How each contribution is split</figcaption>
+                <div className="prs-split-bar" aria-hidden="true">
+                  <span />
+                  <span />
+                </div>
+                <div className="prs-intro-grid">
+                  <div>
+                    <h3>70% · Sub-Account A</h3>
+                    <p>
+                      Generally locked until 55, with exceptions for death, permanent departure, and qualifying disability or serious
+                      illness.
+                    </p>
+                  </div>
+                  <div>
+                    <h3>30% · Sub-Account B</h3>
+                    <p>
+                      After one year of membership, general withdrawals before 55 are allowed once per calendar year per provider with an 8%
+                      tax penalty. Qualifying housing and healthcare withdrawals are exempt.{' '}
+                      <a href="https://www.ppa.my/withdrawals">Withdrawal rules</a>
+                    </p>
+                  </div>
+                </div>
+              </figure>
+
+              <p>
+                Choose conventional, Shariah-compliant, or available target-date funds. PRS investments can lose value, carry no PIDM
+                protection, and can be transferred between providers under PPA rules. <a href="https://www.ppa.my/faqs">PPA FAQs</a>
+                {' · '}
+                <a href="https://www.cimb.com.my/en/personal/wealth-management/investments/investment-products/private-retirement-scheme.html">
+                  PIDM disclosure
+                </a>
+              </p>
+
+              <div className="prs-scale">
+                <dl>
+                  <div>
+                    <dt>Members</dt>
+                    <dd>719,000+</dd>
+                  </div>
+                  <div>
+                    <dt>Assets under administration</dt>
+                    <dd>RM9.7B</dd>
+                  </div>
+                  <div>
+                    <dt>Licensed providers</dt>
+                    <dd>9</dd>
+                  </div>
+                  <div>
+                    <dt>Approved funds, including classes</dt>
+                    <dd>133</dd>
+                  </div>
+                </dl>
+                <p>
+                  Industry figures as of 7 December 2026. <a href="https://www.ppa.my/about-prs">PPA snapshot</a>
+                </p>
+              </div>
+
+              <p>
+                Can tax savings make up for fees and lower returns? In 2025, 79% of active U.S. large-cap equity funds trailed the S&amp;P
+                500. The sections below use Malaysian PRS data to compare outcomes with EPF.{' '}
+                <a href="https://www.spglobal.com/spdji/en/spiva/article/spiva-us-year-end-2025/">SPIVA scorecard</a>
+              </p>
+            </section>
+
             <section className="report-section" id="trade-off">
-              <div className="section-kicker">01 · The trade-off</div>
+              <div className="section-kicker">02 · The trade-off</div>
               <h2>Relief is capped, the return gap compounds</h2>
               <p className="section-lede">
                 Relief arrives once per contribution. A return gap repeats every year the money stays invested. The whole question is which
@@ -267,7 +341,7 @@ export function Research() {
             </section>
 
             <section className="report-section" id="returns">
-              <div className="section-kicker">02 · Market evidence</div>
+              <div className="section-kicker">03 · Market evidence</div>
               <h2>The window changes the answer</h2>
               <p className="section-lede">
                 Over three years, {threeYear.ahead} of {threeYear.count} classes beat EPF. Over five, only {fiveYear.ahead} of{' '}
@@ -363,7 +437,7 @@ export function Research() {
             </section>
 
             <section className="report-section" id="history">
-              <div className="section-kicker">03 · Historical backtest</div>
+              <div className="section-kicker">04 · Historical backtest</div>
               <h2>What RM3,000 a year actually produced</h2>
               <p className="section-lede">
                 The calculator projects constant rates. The backtest replays real fund returns instead, from each start year through 2025,
@@ -497,7 +571,7 @@ export function Research() {
             </section>
 
             <section className="report-section" id="model">
-              <div className="section-kicker">04 · The calculator</div>
+              <div className="section-kicker">05 · The calculator</div>
               <h2>What the calculator assumes</h2>
               <p className="section-lede">
                 The model compares two constant-rate paths with identical contributions. It does not forecast returns, inflation or
@@ -608,7 +682,7 @@ export function Research() {
             </section>
 
             <section className="report-section" id="benchmarks">
-              <div className="section-kicker">05 · Benchmarks and costs</div>
+              <div className="section-kicker">06 · Benchmarks and costs</div>
               <h2>What PRS is measured against</h2>
               <p className="section-lede">
                 Each preset comes from a published source and is applied as a constant rate. The numbers are reference points, not promises.
@@ -686,7 +760,7 @@ export function Research() {
             </section>
 
             <section className="report-section" id="audit">
-              <div className="section-kicker">06 · Data audit</div>
+              <div className="section-kicker">07 · Data audit</div>
               <h2>What the audit checks</h2>
               <p className="section-lede">
                 Figures come from PPA and Morningstar reports, provider disclosures and archived factsheets. Where a second source exists,
@@ -795,7 +869,7 @@ export function Research() {
             </section>
 
             <section className="report-section" id="sources">
-              <div className="section-kicker">07 · References</div>
+              <div className="section-kicker">08 · References</div>
               <h2>Sources and reproducibility</h2>
               <div className="sources-grid">
                 <div className="source-group">

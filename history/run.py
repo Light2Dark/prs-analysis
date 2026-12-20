@@ -43,7 +43,7 @@ for y,group in sorted(sizes.items()):
     total=sum(group[i] for i in ids)
     weights.append((y+1,len(ids),total,mean(annual[i][y+1][0] for i in ids),sum(group[i]*annual[i][y+1][0] for i in ids)/total,' '.join(map(str,ids))))
 write('weighted','year,count,prior_Dec_RM_m,equal_pct,weighted_pct,ids',weights)
-incomes=sorted({0,110000,38000,3000000}|{int(b) for y in range(2012,2026) for b in bands(y)[0] if b!=inf})
+incomes=sorted({0,38000,60000,110000,3000000}|{int(b) for y in range(2012,2026) for b in bands(y)[0] if b!=inf})
 write('tax','year,income,tax,after_3000,saved',((y,x,tax(y,x),tax(y,x-3000),saving(y,x,3000,3000)) for y in range(2012,2026) for x in incomes))
 rows=[];summary=[]
 for timing in ['Dec','Monthly']:

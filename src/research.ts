@@ -224,11 +224,14 @@ export interface IncomeGap {
   listedCharge: number
 }
 
+export const featuredBacktest: IncomeGap = { income: 60000, zeroLoad: 2196, listedCharge: 578 }
+
 export const historicalIncomeGaps: IncomeGap[] = [
   { income: 0, zeroLoad: -7243, listedCharge: -8861 },
   { income: 35000, zeroLoad: -4508, listedCharge: -6126 },
   { income: 38000, zeroLoad: 6582, listedCharge: 4964 },
   { income: 50000, zeroLoad: -1621, listedCharge: -3239 },
+  featuredBacktest,
   { income: 70000, zeroLoad: 2196, listedCharge: 578 },
   { income: 110000, zeroLoad: 7971, listedCharge: 6353 }
 ]
