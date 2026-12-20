@@ -71,6 +71,8 @@ export function buildFeePanel(p: ProjectInput, name: string, count: number, fund
   } else if (id === 0) {
     prs.push(row('Fund expenses', 'Varies', 'Fund expenses vary and are already reflected in the net returns used for the median'))
   }
+  if (f?.fee_evidence === 'PPA only')
+    prs.push(note('Sales and management rates come from the January 2026 PPA extract. Current provider rates remain unverified.'))
   if (id === -1) prs.push(note('Enter a return after fund expenses.'))
 
   const detail: FeeLine[] = [
@@ -89,7 +91,7 @@ export function buildFeePanel(p: ProjectInput, name: string, count: number, fund
   ]
   if (f) {
     for (const [label, key] of [
-      ['Trustee minimum', 'trustee_min_RM_fund_pa'],
+      ['Published trustee minimum', 'trustee_min_RM_fund_pa'],
       ['Trustee maximum', 'trustee_max_RM_fund_pa']
     ] as const) {
       if (f[key]) detail.push(row(label, cash(+f[key]) + '/fund/yr'))
@@ -122,6 +124,7 @@ export function buildFeePanel(p: ProjectInput, name: string, count: number, fund
     const reviewNotes = funds.find(fund => fund.id === id)?.reviewNotes ?? ''
     if (reviewNotes.startsWith('January PPA')) detail.push(note(reviewNotes))
     sources.unshift(['Fund fee disclosure', f.source])
+    if (f.transaction_source) sources.push(['Transaction fee terms', f.transaction_source])
     if (f.expense_source) sources.push(['Expense report', f.expense_source])
   }
   detail.push(links(sources))

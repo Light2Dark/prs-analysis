@@ -26,7 +26,9 @@ npm install
 npm run build
 ```
 
-Open `PRS-calculator.html`. Scripts, styles, fonts, provider marks and `funds.csv` are inlined; it makes no network requests. Pushes to `main` verify and deploy the built file to [GitHub Pages](https://light2dark.github.io/prs-analysis/) via `.github/workflows/deploy.yml`.
+Open `PRS-calculator.html`. Scripts, styles, fonts, provider marks and `funds.csv` are inlined, so local copies make no network requests. Pushes to `main` verify and deploy the built file to [GitHub Pages](https://light2dark.github.io/prs-analysis/) via `.github/workflows/deploy.yml`.
+
+The deployed HTTPS site can send anonymous, cookieless [GoatCounter](https://www.goatcounter.com/) analytics when `GOATCOUNTER_COUNT_URL` in `src/analytics.ts` is set. It records section views plus `calculate`, `fund-selected-*` and `benchmark-selected-*` events, with no cookies or personal data.
 
 ## Commands
 

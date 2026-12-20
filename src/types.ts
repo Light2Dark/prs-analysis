@@ -59,6 +59,7 @@ export interface FeeEntry {
   redemption: string
   switching: string
   provider_transfer: string
+  transaction_source: string
   notes: string
   fee_evidence: string
   source: string

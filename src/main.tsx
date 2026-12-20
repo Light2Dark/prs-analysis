@@ -5,6 +5,7 @@ import { etfs, isEtfKey } from './etfs.ts'
 import { fsmLondon, PPA_MAINTENANCE_FEE, project } from './model.ts'
 import { annualRate, money } from './format.ts'
 import { byId } from './dom.ts'
+import { initAnalytics, trackBenchmarkSelected, trackCalculatorUsed, trackFundSelected, trackPage, type PageSection } from './analytics.ts'
 import { provider, providerIcons } from './components/providers.tsx'
 import { buildFeePanel } from './feeLines.ts'
 import { initPickers } from './components/Dropdown.tsx'
@@ -28,6 +29,13 @@ const presets: Record<string, number> = {
 }
 
 const isEPF = (name: string): boolean => name === 'EPF' || name === 'EPF Shariah'
+const sectionOf = (hash: string): PageSection => (hash === '#funds' ? 'funds' : hash === '#research' ? 'research' : 'calculator')
+let calculatorTracked = false
+const markCalculatorUsed = (): void => {
+  if (calculatorTracked) return
+  calculatorTracked = true
+  trackCalculatorUsed()
+}
 const num = (id: string): number => {
   const field = byId<HTMLInputElement>(id)
   return Math.min(+field.max, Math.max(+field.min, +field.value))
@@ -137,12 +145,17 @@ for (const option of byId<HTMLSelectElement>('benchmark').options) {
 }
 
 let chosen = ''
+initAnalytics()
 const syncPickers = initPickers()
 initHelp()
 const fundPicker = initFundPicker({
   onChange: () => render(),
   onChosen: text => {
     chosen = text
+  },
+  onSelect: (id, name) => {
+    trackFundSelected(id, name)
+    markCalculatorUsed()
   }
 })
 
@@ -236,26 +249,33 @@ function table(): void {
   tableRoot.render(<FundTable rows={rows} onChoose={(id, field) => fundPicker.choose(id, field)} />)
 }
 
-byId<HTMLFormElement>('controls').addEventListener('submit', event => event.preventDefault())
-byId<HTMLFormElement>('controls').addEventListener('input', event => {
+const controls = byId<HTMLFormElement>('controls')
+controls.addEventListener('submit', event => event.preventDefault())
+controls.addEventListener('input', event => {
   const target = event.target as HTMLInputElement | HTMLSelectElement
-  if (target.id === 'benchmark') byId<HTMLInputElement>('other').value = String(presets[target.value] ?? 5)
+  if (target.id === 'benchmark') {
+    byId<HTMLInputElement>('other').value = String(presets[target.value] ?? 5)
+    trackBenchmarkSelected(target.value)
+  }
+  markCalculatorUsed()
   render()
 })
-byId<HTMLFormElement>('controls').addEventListener('change', event => {
+controls.addEventListener('change', event => {
   const target = event.target as HTMLInputElement
   if (target.type !== 'number') return
   const value = num(target.id)
   target.value = String(target.id === 'age' || target.id === 'end' ? Math.round(value) : value)
+  markCalculatorUsed()
   render()
 })
 byId<HTMLButtonElement>('agePreset').addEventListener('click', () => {
   byId<HTMLInputElement>('end').value = '55'
+  markCalculatorUsed()
   render()
   byId<HTMLInputElement>('end').focus()
 })
 byId<HTMLButtonElement>('resetInputs').addEventListener('click', () => {
-  byId<HTMLFormElement>('controls').reset()
+  controls.reset()
   byId<HTMLDetailsElement>('advancedRelief').open = false
   chosen = ''
   fundPicker.reset()
@@ -263,6 +283,7 @@ byId<HTMLButtonElement>('resetInputs').addEventListener('click', () => {
   const end = byId<HTMLInputElement>('end')
   end.min = '55'
   end.value = '55'
+  markCalculatorUsed()
   render()
 })
 byId('funds').addEventListener('input', table)
@@ -277,10 +298,15 @@ byId<HTMLButtonElement>('viewResults').addEventListener('click', () => {
   if (hero) scrollTo(hero)
 })
 
+let lastSection: PageSection | undefined
 function page(): void {
-  const current = ['funds', 'research'].includes(location.hash.slice(1)) ? location.hash.slice(1) : 'calculator'
+  const current = sectionOf(location.hash)
   document.querySelectorAll<HTMLElement>('main > section').forEach(section => (section.hidden = section.id !== current))
   document.querySelectorAll<HTMLAnchorElement>('nav a').forEach(link => link.classList.toggle('active', link.hash === '#' + current))
+  if (current !== lastSection) {
+    lastSection = current
+    trackPage(current)
+  }
   if (current === 'calculator') render()
   if (current === 'funds') table()
   window.scrollTo(0, 0)
@@ -290,8 +316,8 @@ document.addEventListener('click', event => {
   if (!(event.target instanceof Element)) return
   const link = event.target.closest<HTMLAnchorElement>('a[href^="#"]')
   if (!link) return
-  const target = ['funds', 'research'].includes(link.hash.slice(1)) ? link.hash.slice(1) : 'calculator'
-  const current = ['funds', 'research'].includes(location.hash.slice(1)) ? location.hash.slice(1) : 'calculator'
+  const target = sectionOf(link.hash)
+  const current = sectionOf(location.hash)
   if (target === current) event.preventDefault()
 })
 window.addEventListener('resize', () => {

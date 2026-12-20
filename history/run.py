@@ -44,7 +44,7 @@ for y,group in sorted(sizes.items()):
     total=sum(group[i] for i in ids)
     weights.append((y+1,len(ids),total,mean(annual[i][y+1][0] for i in ids),sum(group[i]*annual[i][y+1][0] for i in ids)/total,' '.join(map(str,ids))))
 write('weighted','year,count,prior_Dec_RM_m,equal_pct,weighted_pct,ids',weights)
-incomes=sorted({0,38000,60000,110000,3000000}|{int(b) for y in range(2012,2026) for b in bands(y)[0] if b!=inf})
+incomes=sorted({0,38000,60000,3000000}|{int(b) for y in range(2012,2026) for b in bands(y)[0] if b!=inf})
 write('tax','year,income,tax,after_3000,saved',((y,x,tax(y,x),tax(y,x-3000),saving(y,x,3000,3000)) for y in range(2012,2026) for x in incomes))
 rows=[];summary=[]
 for timing in ['Dec','Monthly']:
@@ -69,7 +69,7 @@ for timing in ['Dec','Monthly']:
                 summary.append([start,timing,income,ceiling,len(ids),median(gaps),sum(g>0 for g in gaps)])
 write('backtests','id,start,timing,chargeable,load_case,paid,PRS,reinvested,unpaid_claim,tax_saved,PRS_plus_tax,EPF,SSAC_MYR,ASB_base,ASB_headline,ASM,vs_EPF,vs_EPF_extra_relief_from_2023,vs_EPF_start_RM',rows)
 write('summary','start,timing,income,listed_charge,count,median_gap_RM,ahead',summary)
-print(len(rows),[x for x in summary if x[2]==110000 and not x[3] and x[0] in [2012,2015,2020]])
+print(len(rows),[x for x in summary if x[2]==60000 and not x[3] and x[0] in [2012,2015,2020]])
 
 annual_returns={}
 with (ROOT/'results'/'annual.csv').open() as f:

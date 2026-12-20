@@ -112,7 +112,7 @@ export interface IncomeGap {
   gap: number
 }
 
-export const featuredBacktest: IncomeGap = { income: 60000, gap: 578 }
+export const featuredBacktest = { income: 60000, gap: 578, gapWithEpfRelief: -461, extraEpfRelief: 3000, extraEpfReliefFrom: 2023 }
 
 export const historicalIncomeGaps: IncomeGap[] = [
   { income: 0, gap: -8861 },
@@ -120,8 +120,7 @@ export const historicalIncomeGaps: IncomeGap[] = [
   { income: 38000, gap: 4964 },
   { income: 50000, gap: -3239 },
   featuredBacktest,
-  { income: 70000, gap: 578 },
-  { income: 110000, gap: 6353 }
+  { income: 70000, gap: 578 }
 ]
 
 export interface BenchmarkOutcome {
@@ -132,7 +131,7 @@ export interface BenchmarkOutcome {
 
 export const historicalBenchmarks: BenchmarkOutcome[] = [
   { label: 'PRS median', value: 53799, difference: -8861 },
-  { label: 'PRS + reinvested relief', value: 69013, difference: 6353 },
+  { label: 'PRS + reinvested relief', value: 63238, difference: featuredBacktest.gap },
   { label: 'EPF conventional', value: 62660, difference: 0 },
   { label: 'SSAC (MSCI ACWI in MYR)', value: 96714, difference: 34054 },
   { label: 'ASB base', value: 59559, difference: -3101 },

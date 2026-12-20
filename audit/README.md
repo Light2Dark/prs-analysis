@@ -1,5 +1,7 @@
 # Malaysia PRS source audit · December 2026
 
+See the [source review and evidence limits](source-review.md) from 21 December 2026.
+
 Run `npm run audit && npm test && npm run build` from the project root (or `npm run verify` for the full check). The first command regenerates `funds.csv` and `src/generated/funds.ts` from the numeric extracts. The final command embeds the bundled site and CSV in `PRS-calculator.html`.
 
 ## Scope

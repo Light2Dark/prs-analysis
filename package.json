@@ -15,7 +15,7 @@
     "format": "prettier --write \"src/**/*.{ts,tsx}\" test.ts eslint.config.mjs tsconfig.json package.json",
     "format:check": "prettier --check \"src/**/*.{ts,tsx}\" test.ts eslint.config.mjs tsconfig.json package.json",
     "check": "npm run format:check && npm run lint && npm run typecheck && npm run test",
-    "verify": "npm run check && npm run build:check"
+    "verify": "npm run check && python3 history/verify.py && npm run build:check"
   },
   "dependencies": {
     "@fontsource-variable/geist": "5.3.1",

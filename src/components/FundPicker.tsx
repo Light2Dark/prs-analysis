@@ -10,6 +10,7 @@ import { FundList } from './FundList.tsx'
 interface FundPickerOptions {
   onChange: () => void
   onChosen: (text: string) => void
+  onSelect?: (id: number, name: string) => void
 }
 
 export interface FundPickerController {
@@ -115,6 +116,7 @@ export function initFundPicker(options: FundPickerOptions): FundPickerController
         ? 'Enter your own annual PRS return after fund expenses'
         : (fund ? fund.name : 'PRS median') + ' · ' + (field === 'dec25FiveYear' ? '2021–25' : 'Nov 2021–Oct 2026')
     )
+    options.onSelect?.(id, id === -1 ? 'Custom PRS' : fund ? fund.name : 'PRS median')
     updateFundLabel()
     if (menu.matches(':popover-open')) menu.hidePopover()
     if (location.hash === '#funds') location.hash = 'calculator'

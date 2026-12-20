@@ -17,7 +17,7 @@
 <small id="ageNotice" role="status"></small>
 <div class="field"><div class="field-title"><label for="income">Annual chargeable income</label>
 <button type="button" class="info" aria-label="More about Annual chargeable income" aria-describedby="incomeHelp"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="10" cy="10" r="8"/><path d="M10 9v5M10 6v.2"/></svg></button>
-<span role="tooltip" id="incomeHelp">After other reliefs, before this investment</span></div><div class="input">RM<input id="income" aria-describedby="incomeHelp" type="number" min="0" max="100000000" value="60000"></div></div>
+<span role="tooltip" id="incomeHelp">Enter chargeable income after other reliefs and before this investment. The projection starts in 2026 and holds this amount fixed</span></div><div class="input">RM<input id="income" aria-describedby="incomeHelp" type="number" min="0" max="100000000" value="60000"></div></div>
 
 <label>Contribution frequency<select id="frequency"><option value="annual">Annually</option><option value="once">One-time</option></select></label>
 <div class="field"><div class="field-title"><label for="amount" id="amountLabel">Annual contribution</label>
@@ -45,7 +45,7 @@
 </details>
 
 <details open><summary>Tax relief</summary>
-<label id="policyField">PRS tax relief<select id="policy"><option value="extend">Assume extended indefinitely</option><option value="current">Current policy · through 2030</option></select></label>
+<label id="policyField">PRS tax relief<select id="policy"><option value="current" selected>Confirmed relief through 2030</option><option value="extend">Scenario · extend relief beyond 2030</option></select></label>
 <details id="advancedRelief" class="fee-details"><summary>Advanced assumptions</summary>
 <div class="field"><div class="field-title"><label for="load">Sales charge (%)</label>
 <button type="button" class="info" aria-label="More about Sales charge (%)" aria-describedby="loadHelp"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="10" cy="10" r="8"/><path d="M10 9v5M10 6v.2"/></svg></button>
@@ -53,7 +53,7 @@
 <input type="number" step=".01" min="0" max="3" id="load" aria-describedby="loadHelp" value="0"></div>
 <div class="field"><div class="field-title"><label for="reinvest"><input type="checkbox" checked id="reinvest"> Reinvest tax savings</label>
 <button type="button" class="info" aria-label="More about reinvesting tax savings" aria-describedby="reinvestHelp"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="10" cy="10" r="8"/><path d="M10 9v5M10 6v.2"/></svg></button>
-<span role="tooltip" id="reinvestHelp">Invest each year’s tax savings at the selected alternative’s return at year-end, including any trading costs. Uncheck to treat the savings as spent</span></div></div>
+<span role="tooltip" id="reinvestHelp">The projection invests tax savings at the end of the contribution year, after that year’s growth. Actual timing depends on when you claim the relief. Uncheck to treat the savings as spent</span></div></div>
 <div class="field"><div class="field-title"><label for="room">Remaining PRS tax relief (RM)</label>
 <button type="button" class="info" aria-label="More about Remaining PRS tax relief (RM)" aria-describedby="roomHelp"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="10" cy="10" r="8"/><path d="M10 9v5M10 6v.2"/></svg></button>
 <span role="tooltip" id="roomHelp">A deferred annuity is insurance you pay for now to receive regular income later. Enter the RM3,000 annual limit minus eligible premiums and other PRS contributions already counted. For example, if you’ve only used RM1,000 for premiums, enter RM2,000</span></div><input id="room" aria-describedby="roomHelp" type="number" min="0" max="3000" value="3000"></div>

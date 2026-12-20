@@ -159,7 +159,7 @@ assert.equal(tax(1000000, true), 247600)
 const p: ProjectInput = {
   age: 30,
   end: 55,
-  income: 110000,
+  income: 120000,
   room: 3000,
   otherRoom: 0,
   amount: 3000,
@@ -339,14 +339,14 @@ assert.deepEqual(
     ter: expenses.filter(row => row.expense_metric === 'TER').length,
     mer: expenses.filter(row => row.expense_metric === 'MER').length
   },
-  { trustee: 68, expenses: 13, ter: 10, mer: 3 }
+  { trustee: 71, expenses: 14, ter: 11, mer: 3 }
 )
 assert.deepEqual(
-  [38000, 50000, 110000].map(income => [income, tax(income) - tax(income - 3000), tax(income, true) - tax(income - 3000, true)]),
+  [38000, 50000, 60000].map(income => [income, tax(income) - tax(income - 3000), tax(income, true) - tax(income - 3000, true)]),
   [
     [38000, 580, 580],
     [50000, 180, 180],
-    [110000, 750, 720]
+    [60000, 330, 330]
   ]
 )
 assert.ok(Math.abs(project(matched).total - 36239.82) < 0.01)
@@ -374,26 +374,31 @@ for (const row of historicalIncomeGaps) {
   assert.equal(row.gap, summaryGap(2012, row.income))
 }
 const historicalCohorts = [
-  { start: 2012, count: 16, contributed: 42000, gap50: -3239, gap110: 6353 },
-  { start: 2015, count: 36, contributed: 33000, gap50: -1949, gap110: 5046 },
-  { start: 2020, count: 56, contributed: 18000, gap50: -126, gap110: 3448 },
-  { start: 2024, count: 78, contributed: 6000, gap50: 178, gap110: 1341 }
+  { start: 2012, count: 16, contributed: 42000, gap50: -3239, gap60: 578 },
+  { start: 2015, count: 36, contributed: 33000, gap50: -1949, gap60: 512 },
+  { start: 2020, count: 56, contributed: 18000, gap50: -126, gap60: 942 },
+  { start: 2024, count: 78, contributed: 6000, gap50: 178, gap60: 484 }
 ]
 
 for (const row of historicalCohorts) {
   assert.equal(row.contributed, (2026 - row.start) * 3000)
   assert.equal(row.gap50, summaryGap(row.start, 50000))
-  assert.equal(row.gap110, summaryGap(row.start, 110000))
+  assert.equal(row.gap60, summaryGap(row.start, featuredBacktest.income))
   const count = summary.find(
-    r => r.start === String(row.start) && r.timing === 'Dec' && r.income === '110000' && r.listed_charge.toLowerCase() === 'true'
+    r =>
+      r.start === String(row.start) &&
+      r.timing === 'Dec' &&
+      r.income === String(featuredBacktest.income) &&
+      r.listed_charge.toLowerCase() === 'true'
   )?.count
   assert.equal(row.count, Number(count))
 }
 const [backtestHeader, ...backtestRows] = readCsv('results/backtests.csv')
 const listedBacktest = backtestRows
   .map(row => Object.fromEntries(backtestHeader.map((key, j) => [key, row[j]])))
-  .filter(r => r.start === '2012' && r.timing === 'Dec' && r.chargeable === '110000' && r.load_case === 'listed')
+  .filter(r => r.start === '2012' && r.timing === 'Dec' && r.chargeable === String(featuredBacktest.income) && r.load_case === 'listed')
 const backtestMedian = (key: string): number => Math.round(medianOf(listedBacktest.map(r => Number(r[key])).sort((a, b) => a - b)))
+assert.equal(backtestMedian('vs_EPF_extra_relief_from_2023'), featuredBacktest.gapWithEpfRelief)
 for (const [label, key] of [
   ['PRS median', 'PRS'],
   ['PRS + reinvested relief', 'PRS_plus_tax'],
@@ -439,7 +444,7 @@ assert.equal(ageSummary([0, -0.49, 0.49], labels), 'Both options are even at eve
 assert.equal(ageSummary([-0.5, 0], labels), 'EPF leads at some starting ages and ties at the rest.')
 assert.equal(ageSummary([-0.5, 0.5], labels), 'EPF leads through age 18. PRS leads from age 19.')
 assert.equal(listedBacktest.length, 16)
-assert.ok(listedBacktest.every(row => Number(row.unpaid_claim) === 750))
+assert.ok(listedBacktest.every(row => Number(row.unpaid_claim) === 330))
 
 const annualByFund = new Map<string, Map<number, number>>()
 for (const [id, yearText, returnText] of readCsv('results/annual.csv').slice(1)) {

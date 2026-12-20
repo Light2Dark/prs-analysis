@@ -132,7 +132,7 @@ export function Research() {
     {
       label: `Backtest at ${reliefIncome(featuredBacktest.income)}`,
       value: deltaMoney(featuredBacktest.gap),
-      body: 'Median 2012–2025 gap against EPF with reinvested relief and listed charges.'
+      body: 'Median 2012–2025 gap with listed charges, reinvested PRS relief and no extra EPF relief.'
     },
     {
       label: 'Risk spread',
@@ -291,15 +291,22 @@ export function Research() {
                 versus only EPF, how would the results compare?
               </p>
               <ul className="limits">
-                <li>Each fund’s listed sales charge and the RM8 PPA maintenance fee are deducted; fund expenses are already in returns.</li>
                 <li>
-                  Each year’s tax saving is invested in EPF the following April. Totals include the 2025 claim, still unpaid at year-end.
+                  The model applies each fund’s reviewed sales charge throughout the backtest. It deducts the RM8 PPA maintenance fee and
+                  uses returns after fund expenses.
                 </li>
-                <li>The benchmark is a new EPF account with the same payments and the actual dividends.</li>
+                <li>
+                  The backtest assumes April reinvestment the following year. The calculator assumes reinvestment at the end of the
+                  contribution year. Backtest totals include the outstanding 2025 claim.
+                </li>
+                <li>
+                  The EPF benchmark uses the same deposits and published dividend rates. It approximates accrual in whole months, assigning
+                  December deposits zero growth in the deposit year.
+                </li>
               </ul>
               <ReportTable
                 title="Median gap against EPF after reinvested relief, 2012–2025"
-                note="One RM3,000 payment each December from 2012."
+                note="One RM3,000 payment each December from 2012. Assumes no extra EPF tax relief."
               >
                 <table>
                   <thead>
@@ -318,9 +325,16 @@ export function Research() {
                   </tbody>
                 </table>
               </ReportTable>
+              <p>
+                At {reliefIncome(featuredBacktest.income)} annual chargeable income, the median gap goes from{' '}
+                {deltaMoney(featuredBacktest.gap)} to {deltaMoney(featuredBacktest.gapWithEpfRelief)} if the investor can claim{' '}
+                {money(featuredBacktest.extraEpfRelief)} in additional EPF relief each year from {featuredBacktest.extraEpfReliefFrom}.
+                Available relief depends on the investor’s eligibility and existing claims.{' '}
+                <a href="https://www.kwsp.gov.my/en/member/overview/benefits">KWSP tax relief rules</a>
+              </p>
               <ReportTable
                 title="Where the money ended, 2012–2025"
-                note="RM110,000 chargeable income, RM42,000 paid in, net of listed fees. The PRS total with relief includes RM750 still to be received. SSAC is MSCI ACWI in ringgit before costs."
+                note={`${reliefIncome(featuredBacktest.income)} annual chargeable income, RM42,000 paid in, net of listed fees. The PRS total with relief includes the outstanding RM330 claim. SSAC is an MSCI ACWI ETF measured in ringgit before trading costs.`}
               >
                 <table>
                   <thead>
@@ -351,7 +365,8 @@ export function Research() {
                   this.
                 </li>
                 <li>
-                  <b>Coverage.</b> Only 16 funds have complete 2012–2025 history.
+                  <b>Coverage.</b> The December 2012 cohort has 16 classes from Public Mutual and Principal, each with complete returns
+                  after the first deposit.
                 </li>
                 <li>
                   <b>Trade-offs.</b> The figures exclude exit penalties and inflation. SSAC returns include exchange rate movements. Funds
@@ -567,6 +582,11 @@ export function Research() {
 
             <section className="report-section" id="sources">
               <h2>Sources</h2>
+              <p>
+                The projection starts in 2026 with fixed annual chargeable income. It uses the announced 2027 resident tax bands for later
+                years and defaults to confirmed PRS relief through 2030. Extending relief beyond 2030 is optional.{' '}
+                <a href="https://www.ppa.my/joining-prs/prs-tax-relief/">PPA tax relief</a>
+              </p>
               <div className="sources-grid">
                 <div className="source-group">
                   <h3>Official and tax</h3>
