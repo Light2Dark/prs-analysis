@@ -326,8 +326,13 @@ assert.deepEqual(
   ]
 )
 assert.deepEqual(
-  { total: universeSummary.total, zeroSales: universeSummary.zeroSales, maxSales: universeSummary.maxSales },
-  { total: 79, zeroSales: 12, maxSales: 55 }
+  {
+    total: universeSummary.total,
+    providers: universeSummary.providers,
+    zeroSales: universeSummary.zeroSales,
+    maxSales: universeSummary.maxSales
+  },
+  { total: 79, providers: 9, zeroSales: 12, maxSales: 55 }
 )
 assert.deepEqual(universeSummary.evidence, { provider: 63, factsheet: 11, indexed: 4, ppaOnly: 1 })
 assert.deepEqual(

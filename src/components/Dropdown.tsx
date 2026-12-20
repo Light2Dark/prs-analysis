@@ -125,7 +125,7 @@ function Dropdown({ field, label }: { field: HTMLSelectElement; label: string })
   const iconText = (text: string): ReactNode => {
     if (isProvider) {
       const src = text !== 'All' ? providerIcons[text] : ''
-      return src ? <img className="provider-icon" data-brand={text} alt="" width="16" height="16" src={src} /> : null
+      return src ? <img className="provider-icon" alt="" width="16" height="16" src={src} /> : null
     }
     return isCategory ? (categoryIcons[text]?.() ?? null) : null
   }

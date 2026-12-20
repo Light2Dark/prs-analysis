@@ -188,7 +188,11 @@ function render(): void {
   const prsSideTip =
     labels[0] === 'PRS'
       ? undefined
-      : 'Tax savings are reinvested in ' + name + ' at the comparison return each year-end, so the PRS side is labelled ' + labels[0] + '.'
+      : 'Tax savings are reinvested in ' +
+        name +
+        ' at the comparison return each year-end, so the PRS side is labelled ' +
+        labels[0] +
+        '. That treats the refund as money you keep and invest on the same terms as the alternative, not as spending, without assuming it earns the PRS return. Reinvested savings claim no further relief.'
   headlineRoot.render(<Headline result={r} labels={labels} />)
   legendRoot.render(<Legend totalLabel={labels[0]} total={r.total} altLabel={labels[1]} alt={r.alt} />)
   breakdownRoot.render(<Breakdown input={p} result={r} name={name} span={span} labels={labels} prsTip={prsSideTip} />)

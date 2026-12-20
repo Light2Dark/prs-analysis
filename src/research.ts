@@ -1,6 +1,6 @@
 import { feeData } from './generated/fee-data.ts'
 import { funds } from './generated/funds.ts'
-import type { FeeEvidence, FundCategory } from './types.ts'
+import type { FeeEvidence, FundCategory, FundRow } from './types.ts'
 import type { ProjectInput } from './types.ts'
 import { PPA_MAINTENANCE_FEE, project, required, tax } from './model.ts'
 import { annualised, etfs } from './etfs.ts'
@@ -106,9 +106,11 @@ const evidenceCount = (evidence: FeeEvidence): number => funds.filter(fund => fu
 
 const salesCharges = funds.map(fund => fund.salesCharge)
 const managementFees = funds.map(fund => fund.managementFee)
+export const providerName = (fund: FundRow): string => fund.name.match(/^(Hong Leong|Public Mutual|\S+)/)?.[0] ?? ''
 
 export const universeSummary = {
   total: funds.length,
+  providers: new Set(funds.map(providerName)).size,
   shariah: funds.filter(fund => fund.shariah).length,
   conventional: funds.filter(fund => !fund.shariah).length,
   salesMin: Math.min(...salesCharges),
@@ -162,10 +164,10 @@ export const reliefExamples: ReliefExample[] = [
   ...example,
   note:
     example.income === 38000
-      ? 'Restores the RM400 individual rebate by bringing income to RM35,000.'
+      ? 'Dropping income to RM35,000 also unlocks the RM400 rebate.'
       : example.income === 50000
-        ? 'Taxed in the 6% band.'
-        : 'Per year, from 2026 to 2027. Taxed at 25%, then 24%.'
+        ? 'The whole RM3,000 sits in the 6% band.'
+        : 'The band drops from 25% to 24% in 2027.'
 }))
 
 const scenarioBase: ProjectInput = {

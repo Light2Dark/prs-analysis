@@ -85,7 +85,9 @@ def build(check):
         raise ValueError('Uninlined asset references remain in built page')
     asset_paths = []
     for icon in (ROOT / 'assets/providers').iterdir():
-        mime = {'.ico': 'image/x-icon', '.png': 'image/png', '.svg': 'image/svg+xml'}.get(icon.suffix)
+        if icon.suffix == '.ico':
+            raise ValueError('ICO artwork is no longer supported, use a vector or PNG: ' + icon.name)
+        mime = {'.png': 'image/png', '.svg': 'image/svg+xml'}.get(icon.suffix)
         if mime:
             asset_path = icon.relative_to(ROOT).as_posix()
             asset_paths.append(asset_path)
