@@ -73,7 +73,6 @@ def build(check):
     for font in ['geist', 'geist-mono']:
         folder = ROOT / 'node_modules/@fontsource-variable' / font
         raw = (folder / 'files' / f'{font}-latin-wght-normal.woff2').read_bytes()
-        outputs[font + '.woff2'] = raw
         css = css.replace(font + '.woff2', 'data:font/woff2;base64,' + b64encode(raw).decode())
         license_text = (folder / 'LICENSE').read_text()
         outputs[font + '-LICENSE.txt'] = license_text

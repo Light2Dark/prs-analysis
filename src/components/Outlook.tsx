@@ -1,5 +1,5 @@
 import type { PolicyOption, ProjectResult } from '../types.ts'
-import { money, pct } from '../format.ts'
+import { ageSummary, money, pct } from '../format.ts'
 
 interface PoliciesProps {
   extended: ProjectResult
@@ -118,24 +118,7 @@ interface AgeSweepProps {
 
 export function AgeSweep({ age, end, gaps, sample, labels }: AgeSweepProps) {
   const max = Math.max(1, ...gaps.map(Math.abs))
-  let firstLead = -1
-  let lastLoss = -1
-  gaps.forEach((gap, i) => {
-    if (gap > 0.5 && firstLead < 0) firstLead = i
-    if (gap < -0.5) lastLoss = i
-  })
-  const sweepNote =
-    firstLead < 0 ? (
-      labels[1] + ' leads at every starting age, so you should reconsider starting PRS.'
-    ) : lastLoss < 0 ? (
-      labels[0] + ' never trails, so no starting age calls for reconsidering.'
-    ) : lastLoss < firstLead ? (
-      <>
-        You should reconsider PRS by <strong>age {lastLoss + 18}</strong>.
-      </>
-    ) : (
-      'You should reconsider when ' + labels[1] + ' leads at your starting age.'
-    )
+  const sweepNote = ageSummary(gaps, labels)
   return (
     <>
       <p className="sweep-note">{sweepNote}</p>

@@ -1,6 +1,5 @@
 
 node_modules/
-/previews/
 *.tsbuildinfo
 .eslintcache
 
@@ -9,4 +8,3 @@ __pycache__/
 .DS_Store
 .env
 .env.*
-/PRS-research.zip

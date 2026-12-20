@@ -79,9 +79,9 @@ function inputs(): AppInputs {
     .querySelector<HTMLButtonElement>('button[aria-describedby="amountHelp"]')
     ?.setAttribute('aria-label', 'More about ' + (amountLabel.textContent ?? '').toLowerCase())
   const lastYear = Number(select.value)
-  const relevant = !once && last > 2030 && (years === 'all' || (years === 'custom' && lastYear > 2030))
+  const relevant = end - 18 > 5 && (years === 'all' || (years === 'custom' && lastYear > 2030))
   byId('policyField').hidden = !relevant
-  const policy = relevant ? (byId<HTMLSelectElement>('policy').value as PolicyOption) : 'current'
+  const policy = byId<HTMLSelectElement>('policy').value as PolicyOption
   const p: AppInputs = {
     age,
     end,
@@ -211,7 +211,7 @@ function render(): void {
   )
   const ages = Array.from({ length: p.end - 18 }, (_, i) => i + 18)
   const gaps = ages.map(age => project({ ...p, age }).gap)
-  const winners = ages.filter((_, i) => gaps[i] > 0.5)
+  const winners = ages.filter((_, i) => gaps[i] >= 0.5)
   const sample = [...new Set([18, 25, 30, 35, 40, 45, 50, p.age, p.end - 1, ...(winners.length ? [winners[0]] : [])])]
     .filter(a => a < p.end)
     .sort((a, b) => a - b)

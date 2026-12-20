@@ -1,3 +1,5 @@
+import { ageSummary, money } from './src/format.ts'
+import { tenYearReturns } from './src/generated/history.ts'
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import path from 'node:path'
@@ -9,16 +11,12 @@ import { buyOrder, fsmLondon, orderFees, project, required, tax } from './src/mo
 import { etfs, annualised, fxEnds } from './src/etfs.ts'
 import {
   categoryDispersion,
-  etfSummary,
-  feeSummary,
+  featuredBacktest,
   fiveYearDiscrepancies,
-  historicalCohorts,
+  historicalBenchmarks,
   historicalIncomeGaps,
-  modelScenario,
   monthlyRisk,
-  octoberSnapshot,
   periodComparisons,
-  reliefExamples,
   universeSummary
 } from './src/research.ts'
 import type { FeeEntry, FundCategory, FundCosts, NumericFundField, ProjectInput } from './src/types.ts'
@@ -297,7 +295,8 @@ const expectPeriods = [
   { count: 77, ahead: 28, median: 4.53, epf: 6.15 },
   { count: 74, ahead: 38, median: 6.255, epf: 5.9828 },
   { count: 56, ahead: 3, median: 1.965, epf: 5.8793 },
-  { count: 54, ahead: 14, median: 4.66, epf: 5.7206 }
+  { count: 54, ahead: 14, median: 4.66, epf: 5.7206 },
+  { count: 36, ahead: 4, median: 3.661572, epf: 5.8788 }
 ] as const
 periodComparisons.forEach((row, i) => {
   const expected = expectPeriods[i]
@@ -306,11 +305,6 @@ periodComparisons.forEach((row, i) => {
   assert.ok(Math.abs(row.prsMedian - expected.median) < 1e-6)
   assert.ok(Math.abs(row.epf - expected.epf) < 1e-3)
 })
-assert.deepEqual(
-  { count: octoberSnapshot.count, total: octoberSnapshot.total, aboveEpfFiveYear: octoberSnapshot.aboveEpfFiveYear },
-  { count: 57, total: 79, aboveEpfFiveYear: 5 }
-)
-assert.ok(Math.abs(octoberSnapshot.median - 2.73) < 1e-6)
 assert.equal(
   categoryDispersion.reduce((total, row) => total + row.count, 0),
   56
@@ -329,56 +323,89 @@ assert.deepEqual(
   {
     total: universeSummary.total,
     providers: universeSummary.providers,
-    zeroSales: universeSummary.zeroSales,
-    maxSales: universeSummary.maxSales
+    zeroSales: funds.filter(fund => fund.salesCharge === 0).length,
+    maxSales: funds.filter(fund => fund.salesCharge === 3).length
   },
   { total: 79, providers: 9, zeroSales: 12, maxSales: 55 }
 )
 assert.deepEqual(universeSummary.evidence, { provider: 63, factsheet: 11, indexed: 4, ppaOnly: 1 })
+assert.equal(funds.filter(fund => fund.oct26FiveYear != null && fund.oct26FiveYear > periodComparisons[2].epf).length, 5)
+const fees = Object.values(feeData)
+const expenses = fees.filter(row => row.expense_pct)
 assert.deepEqual(
-  { trustee: feeSummary.trusteeCount, expenses: feeSummary.expenseCount, ter: feeSummary.terCount, mer: feeSummary.merCount },
+  {
+    trustee: fees.filter(row => row.trustee_pct_pa).length,
+    expenses: expenses.length,
+    ter: expenses.filter(row => row.expense_metric === 'TER').length,
+    mer: expenses.filter(row => row.expense_metric === 'MER').length
+  },
   { trustee: 68, expenses: 13, ter: 10, mer: 3 }
 )
 assert.deepEqual(
-  reliefExamples.map(row => [row.income, row.saving2026, row.savingLater]),
+  [38000, 50000, 110000].map(income => [income, tax(income) - tax(income - 3000), tax(income, true) - tax(income - 3000, true)]),
   [
     [38000, 580, 580],
     [50000, 180, 180],
     [110000, 750, 720]
   ]
 )
-assert.ok(Math.abs(modelScenario.matched.total - 36239.82) < 0.01)
-assert.ok(Math.abs(modelScenario.matched.breakEvenRate - 4.706) < 0.001)
-assert.equal(modelScenario.firstLeadAgeMatched, 47)
-assert.equal(modelScenario.firstLeadAgeOctober, 45)
-assert.ok(Math.abs(modelScenario.fivePercent.gap - 2894.33) < 0.01)
-assert.ok(Math.abs(modelScenario.fixedDeposit.gap - 4664.55) < 0.01)
-assert.ok(Math.abs(etfSummary.vwra.usd - 11.18) < 0.01 && Math.abs(etfSummary.vwra.myr - 11.43) < 0.01)
-assert.ok(Math.abs(etfSummary.cspx.usd - 14.11) < 0.01 && Math.abs(etfSummary.cspx.myr - 14.36) < 0.01)
+assert.ok(Math.abs(project(matched).total - 36239.82) < 0.01)
+assert.ok(Math.abs(required(matched) - 4.706) < 0.001)
+assert.ok(Math.abs(run({ rate: 5 }).gap - 2894.33) < 0.01)
+assert.ok(Math.abs(project({ ...matched, other: 2.17 }).gap - 4664.55) < 0.01)
+assert.ok(Math.abs(annualised(etfs.VWRA.usd) - 11.18) < 0.01 && Math.abs(etfs.VWRA.rate - 11.43) < 0.01)
+assert.ok(Math.abs(annualised(etfs.CSPX.usd) - 14.11) < 0.01 && Math.abs(etfs.CSPX.rate - 14.36) < 0.01)
 
+const medianOf = (values: number[]): number => {
+  const middle = Math.floor(values.length / 2)
+  return values.length % 2 ? values[middle] : (values[middle - 1] + values[middle]) / 2
+}
 const [summaryHeader, ...summaryRows] = readCsv('results/summary.csv')
 const summary = summaryRows.map(row => Object.fromEntries(summaryHeader.map((key, j) => [key, row[j]])))
-const summaryGap = (start: number, income: number, listed: boolean): number => {
+const summaryGap = (start: number, income: number): number => {
   const row = summary.find(
-    r => r.start === String(start) && r.timing === 'Dec' && r.income === String(income) && r.listed_charge.toLowerCase() === String(listed)
+    r => r.start === String(start) && r.timing === 'Dec' && r.income === String(income) && r.listed_charge.toLowerCase() === 'true'
   )
-  assert.ok(row, `Missing summary row for ${start}/${income}/${listed}`)
+  assert.ok(row, `Missing summary row for ${start}/${income}`)
   return Math.round(Number(row.median_gap_RM))
 }
+assert.equal(featuredBacktest.gap, summaryGap(2012, featuredBacktest.income))
 for (const row of historicalIncomeGaps) {
-  assert.equal(row.zeroLoad, summaryGap(2012, row.income, false))
-  assert.equal(row.listedCharge, summaryGap(2012, row.income, true))
+  assert.equal(row.gap, summaryGap(2012, row.income))
 }
+const historicalCohorts = [
+  { start: 2012, count: 16, contributed: 42000, gap50: -3239, gap110: 6353 },
+  { start: 2015, count: 36, contributed: 33000, gap50: -1949, gap110: 5046 },
+  { start: 2020, count: 56, contributed: 18000, gap50: -126, gap110: 3448 },
+  { start: 2024, count: 78, contributed: 6000, gap50: 178, gap110: 1341 }
+]
+
 for (const row of historicalCohorts) {
   assert.equal(row.contributed, (2026 - row.start) * 3000)
-  assert.equal(row.gap50Zero, summaryGap(row.start, 50000, false))
-  assert.equal(row.gap50Listed, summaryGap(row.start, 50000, true))
-  assert.equal(row.gap110Zero, summaryGap(row.start, 110000, false))
-  assert.equal(row.gap110Listed, summaryGap(row.start, 110000, true))
+  assert.equal(row.gap50, summaryGap(row.start, 50000))
+  assert.equal(row.gap110, summaryGap(row.start, 110000))
   const count = summary.find(
-    r => r.start === String(row.start) && r.timing === 'Dec' && r.income === '110000' && r.listed_charge.toLowerCase() === 'false'
+    r => r.start === String(row.start) && r.timing === 'Dec' && r.income === '110000' && r.listed_charge.toLowerCase() === 'true'
   )?.count
   assert.equal(row.count, Number(count))
+}
+const [backtestHeader, ...backtestRows] = readCsv('results/backtests.csv')
+const listedBacktest = backtestRows
+  .map(row => Object.fromEntries(backtestHeader.map((key, j) => [key, row[j]])))
+  .filter(r => r.start === '2012' && r.timing === 'Dec' && r.chargeable === '110000' && r.load_case === 'listed')
+const backtestMedian = (key: string): number => Math.round(medianOf(listedBacktest.map(r => Number(r[key])).sort((a, b) => a - b)))
+for (const [label, key] of [
+  ['PRS median', 'PRS'],
+  ['PRS + reinvested relief', 'PRS_plus_tax'],
+  ['EPF conventional', 'EPF'],
+  ['SSAC (MSCI ACWI in MYR)', 'SSAC_MYR'],
+  ['ASB base', 'ASB_base'],
+  ['ASB headline', 'ASB_headline'],
+  ['ASM', 'ASM']
+] as const) {
+  const row = historicalBenchmarks.find(item => item.label === label)
+  assert.ok(row, `Missing benchmark ${label}`)
+  assert.equal(row.value, backtestMedian(key))
 }
 
 const [, ...reconRows] = readCsv('results/reconciliation.csv')
@@ -396,14 +423,38 @@ const riskRows = rollingRows
   .filter(r => r.id !== 'SSAC' && r.observations_per_year === '12' && r.years === '5' && r.ending === '2025-12')
 assert.equal(riskRows.length, monthlyRisk.funds)
 const riskValues = (key: string): number[] => riskRows.map(r => Number(r[key])).sort((a, b) => a - b)
-const medianOf = (values: number[]): number => {
-  const middle = Math.floor(values.length / 2)
-  return values.length % 2 ? values[middle] : (values[middle - 1] + values[middle]) / 2
-}
 const drawdowns = riskValues('max_drawdown_pct')
-assert.ok(Math.abs(riskValues('volatility_pa_pct')[0] - monthlyRisk.volatilityLow) < 1e-6)
-assert.ok(Math.abs(riskValues('volatility_pa_pct').at(-1)! - monthlyRisk.volatilityHigh) < 1e-6)
+assert.ok(Math.abs(riskValues('volatility_pa_pct')[0] - 2.1541994) < 1e-6)
+assert.ok(Math.abs(riskValues('volatility_pa_pct').at(-1)! - 17.2270158) < 1e-6)
 assert.ok(Math.abs(drawdowns[0] - monthlyRisk.drawdownDeep) < 1e-6)
 assert.ok(Math.abs(drawdowns.at(-1)! - monthlyRisk.drawdownShallow) < 1e-6)
-assert.ok(Math.abs(medianOf(drawdowns) - monthlyRisk.drawdownMedian) < 1e-6)
+assert.ok(Math.abs(medianOf(drawdowns) - -21.19038275) < 1e-6)
 console.log('Research page data checks passed.')
+
+const labels = ['PRS', 'EPF'] as const
+assert.equal(money(-0.5), '−RM1')
+assert.equal(money(-0.49), 'RM0')
+assert.equal(money(0.5), 'RM1')
+assert.equal(ageSummary([0, -0.49, 0.49], labels), 'Both options are even at every starting age.')
+assert.equal(ageSummary([-0.5, 0], labels), 'EPF leads at some starting ages and ties at the rest.')
+assert.equal(ageSummary([-0.5, 0.5], labels), 'EPF leads through age 18. PRS leads from age 19.')
+assert.equal(listedBacktest.length, 16)
+assert.ok(listedBacktest.every(row => Number(row.unpaid_claim) === 750))
+
+const annualByFund = new Map<string, Map<number, number>>()
+for (const [id, yearText, returnText] of readCsv('results/annual.csv').slice(1)) {
+  const year = Number(yearText)
+  if (year < 2016 || year > 2025) continue
+  const series = annualByFund.get(id) ?? new Map<number, number>()
+  assert.ok(!series.has(year), `Duplicate return for fund ${id} in ${year}`)
+  assert.ok(returnText.trim() && Number.isFinite(Number(returnText)) && Number(returnText) >= -100)
+  series.set(year, Number(returnText))
+  annualByFund.set(id, series)
+}
+const complete = [...annualByFund].filter(([, series]) => series.size === 10)
+assert.equal(complete.length, 36)
+assert.equal(Object.keys(tenYearReturns).length, complete.length)
+for (const [id, series] of complete) {
+  const growth = [...series.values()].reduce((value, rate) => value * (1 + rate / 100), 1)
+  assert.ok(Math.abs(tenYearReturns[id] - 100 * (growth ** 0.1 - 1)) <= 0.00000051, `Stale ten-year return for fund ${id}`)
+}

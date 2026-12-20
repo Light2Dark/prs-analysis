@@ -1,12 +1,12 @@
 # Historical PRS analysis through 31 December 2025
 
-Run `python3 audit.py && python3 history/run.py && python3 history/verify.py` from the project root. Standard library only. The included extracts are the inputs. Live acquisition scripts separately require requests, beautifulsoup4 and PyMuPDF. They use dated public resources, some of which move or disappear. Preserve the snapshots before refreshing.
+Run `python3 audit.py && python3 history/run.py && python3 history/verify.py` from the project root. The history run regenerates both results/annual.csv and src/generated/history.ts. Standard library only. The included extracts are the inputs. Live acquisition scripts separately require requests, beautifulsoup4 and PyMuPDF. They use dated public resources, some of which move or disappear. Preserve the snapshots before refreshing.
 
 ## What the results measure
 
 The sample starting December 2012 has 16 reporting classes from only Public Mutual and Principal. Fourteen RM3,000 payments through December 2025 total RM42,000. With zero sales charges the median fund alone ends at RM55,417 vs conventional EPF RM62,660. The difference after adding reinvested relief and the outstanding 2025 claim is −RM1,621 for RM50,000 annual chargeable income and +RM7,971 at RM110,000. At listed charges the differences become −RM3,239 and +RM6,353. The RM110,000 case includes RM750 still to be received. At that income the zero-load difference falls to +RM5,611 if the investor has an extra RM3,000 eligible EPF deduction from 2023 onward. SSAC in ringgit before trading costs ends at RM96,714. Equity risk, currency exposure and liquidity differ.
 
-The age-47 crossover in the website is a constant-rate projection. These historical outcomes do not establish an age cutoff. A December 2020 start through December 2025 involves six contributions and five growth periods. Reported lump-sum returns cannot reproduce the result by themselves.
+These historical outcomes do not establish an age cutoff. A December 2020 start through December 2025 involves six contributions and five growth periods. Reported lump-sum returns cannot reproduce the result by themselves.
 
 ## Outputs under results/
 

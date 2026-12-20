@@ -1,73 +1,58 @@
-# Malaysian PRS calculator
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/logo-dark.png">
+    <img src="assets/logo-light.png" alt="PRS Analysis" width="360">
+  </picture>
+</p>
 
-An offline-first, single-file calculator for comparing Malaysian Private Retirement Scheme (PRS) investments with EPF, fixed deposits and ETFs, plus a PRS fund explorer and the research behind the assumptions.
+<p align="center">Compare Malaysian Private Retirement Scheme (PRS) against EPF, fixed deposits and ETFs, with a fund explorer and historical backtests.</p>
 
-The shipped artifact is `PRS-calculator.html`. Everything it needs — scripts, styles, fonts, provider artwork and the downloadable fund CSV — is inlined by `build.py`. No runtime network requests are made.
+<p align="center"><a href="https://light2dark.github.io/prs-analysis/">Try it live</a></p>
 
-## Quick start
+<p align="center">
+  <a href="https://github.com/Light2Dark/prs-analysis/actions/workflows/verify.yml"><img src="https://github.com/Light2Dark/prs-analysis/actions/workflows/verify.yml/badge.svg" alt="Verify"></a>
+  <img src="https://img.shields.io/badge/node-24%2B-14202e" alt="Node 24+">
+  <img src="https://img.shields.io/badge/python-3-14202e" alt="Python 3">
+</p>
+
+![Calculator preview](assets/screenshot.png)
+
+## Run
 
 Requires Node.js 24+ and Python 3.
 
 ```bash
 npm install
-npm run build       # rebuild generated fee data, font copies and PRS-calculator.html
-npm run verify      # format check, lint, typecheck, tests and generated-file drift check
+npm run build
 ```
 
-Open `PRS-calculator.html` after building. `themes.html` is a legacy redirect kept at the project root.
+Open `PRS-calculator.html`. Scripts, styles, fonts, provider marks and `funds.csv` are inlined; it makes no network requests. Pushes to `main` verify and deploy the built file to [GitHub Pages](https://light2dark.github.io/prs-analysis/) via `.github/workflows/deploy.yml`.
 
 ## Commands
 
 | Command | Purpose |
 | --- | --- |
-| `npm run verify` | Run formatting, linting, typechecking, tests and check generated files are up to date. Use this before committing. |
-| `npm run check` | Formatting, linting, typechecking and tests only. |
-| `npm test` | Data, tax, cash-flow, fee and break-even checks in `test.ts`. |
-| `npm run typecheck` | Strict TypeScript check (`tsc --noEmit`). |
-| `npm run lint` | ESLint with TypeScript support. |
-| `npm run format` | Prettier for TypeScript/TSX and config files. HTML and CSS stay compact by design. |
-| `npm run build` | Regenerate `src/generated/fee-data.ts`, font copies and the bundled `PRS-calculator.html`. |
-| `npm run build:check` | Fail if any generated file differs from what the build would produce. |
-| `npm run audit` | Reconcile PPA extracts and regenerate `funds.csv` and `src/generated/funds.ts` from `audit/`. |
-| `npm run fees` | Rebuild the dated fee register at `fees/funds.csv`. |
-| `npm run history` | Re-run the historical backtests into `results/`. |
+| `npm run verify` | Format check, lint, typecheck, tests and generated-file check (runs in CI) |
+| `npm run check` | Format check, lint, typecheck and tests |
+| `npm run test` | Data, tax, cash-flow, fee and break-even checks |
+| `npm run build` | Regenerate fee data and `PRS-calculator.html` |
+| `npm run audit` | Rebuild `funds.csv` and `src/generated/funds.ts` from `audit/` |
+| `npm run fees` | Rebuild the fee register at `fees/funds.csv` |
+| `npm run history` | Re-run historical backtests into `results/` |
 
-Python scripts use only the standard library. Live acquisition scripts under `history/` additionally need `requests`, `beautifulsoup4` and `PyMuPDF`; see [history/README.md](history/README.md).
+Other scripts are listed in `package.json`. Live history acquisition needs `requests`, `beautifulsoup4` and `PyMuPDF`; see [history/README.md](history/README.md).
 
-## Data flow
+## Data
 
-1. **Raw evidence** lives under `audit/`, `fees/`, `history/` and `assets/`. Extracts are preserved as CSV snapshots with source links.
-2. `audit.py` reconciles the PPA category/provider extracts, checks annualised-versus-cumulative consistency and writes `funds.csv` plus the typed JS mirror `src/generated/funds.ts`.
-3. `fees/build.py` combines the reviewed sales/management charges with dated trustee, exit and expense-ratio disclosures into `fees/funds.csv`. Blanks mean unverified; never infer zero from a blank.
-4. `build.py` verifies the fee register agrees with `funds.csv`, generates `src/generated/fee-data.ts`, bundles `src/main.tsx` with esbuild, inlines fonts/licenses and all local assets, and writes `PRS-calculator.html`.
-5. `history/run.py` and `history/verify.py` reproduce the historical analysis in `results/`.
+- `audit.py` reconciles the PPA extracts in `audit/`.
+- `fees/build.py` combines reviewed charges with dated disclosures in `fees/`.
+- `build.py` checks the fee register against `funds.csv`, generates `src/generated/fee-data.ts`, and bundles the app into `PRS-calculator.html`.
+- `src/columns.ts` is the column schema for `funds.csv` and `src/generated/funds.ts`.
 
-`src/columns.ts` is the single source of truth for the column-to-field mapping in `src/generated/funds.ts` / `funds.csv`. `test.ts` checks every generated object against the CSV and validates the fee register.
+Blank means unverified. Never treat a blank as zero. Do not hand-edit generated files (`funds.csv`, `src/generated/*.ts`, `PRS-calculator.html`).
 
-## Layout
+Methodology: [audit](audit/README.md), [fees](fees/README.md), [history](history/README.md).
 
-```text
-src/index.html, src/style.css       Static page shell and styling
-src/main.tsx                        Browser entry point and app orchestration
-src/components/*.tsx                React components for results, table, picker, fees and charts
-src/model.ts, src/etfs.ts, src/research.ts  Tax, projection, fee, ETF and research-summary logic (strictly typed)
-src/types.ts, src/columns.ts        Shared domain, fee and fund-row types/schema
-src/format.ts, src/help.ts, src/dom.ts  Formatting, tooltip and DOM helpers
-src/generated/funds.ts              Generated by audit.py — do not edit by hand
-src/generated/fee-data.ts           Generated by build.py — do not edit by hand
-funds.csv, PRS-calculator.html      Generated/exported artifacts
-test.ts                             Assertions for data, model and fee consistency
-build.py, audit.py                  Data reconciliation and single-file build scripts
-audit/, fees/, history/, results/   Evidence, fee register, historical analysis and outputs
-assets/providers/                   Provider marks inlined at build time
-```
+## License
 
-Detailed methodology lives in [audit/README.md](audit/README.md), [fees/README.md](fees/README.md) and [history/README.md](history/README.md).
-
-## Conventions
-
-- Do not hand-edit generated files (`funds.csv`, `src/generated/*.ts`, `PRS-calculator.html`, font copies). Edit the source and run the relevant command.
-- Keep data validation strict: missing evidence stays blank, and new data columns must be reflected in `src/columns.ts`, `src/types.ts` and `audit.py`.
-- Prefer strict TypeScript types. UI components use React, Radix primitives and Recharts; styling follows the existing shadcn/Radix-style patterns in `src/style.css`.
-- Write self-explanatory code with minimal comments.
-- Run `npm run verify` after changes. CI runs the same command on push and pull requests.
+[MIT](LICENSE). Provider marks in `assets/providers/` belong to their respective owners, and bundled fonts are under the OFL.

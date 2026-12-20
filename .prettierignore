@@ -14,5 +14,4 @@ src/generated/
 *.woff2
 audit/
 history/
-previews/
 results/
