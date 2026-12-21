@@ -2516,3 +2516,28 @@ select,
 	color: var(--fg);
 	font-weight: 600;
 }
+
+.provider-wish {
+	font-size: 13px;
+	color: var(--muted);
+}
+.provider-wish > div + div {
+	margin-top: 16px;
+	padding-top: 16px;
+}
+.provider-wish h3 {
+	margin: 0 0 8px;
+	font-size: 14px;
+	font-weight: 500;
+	color: var(--fg);
+}
+.provider-wish p {
+	margin: 0;
+}
+.provider-wish p + p {
+	margin-top: 6px;
+}
+.provider-wish ul {
+	margin: 8px 0 0;
+	padding-left: 1.25rem;
+}

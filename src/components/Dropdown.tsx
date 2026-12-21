@@ -1,7 +1,27 @@
-import type { ReactNode } from 'react'
+import { useRef, type ComponentProps, type ReactNode } from 'react'
 import { createRoot } from 'react-dom/client'
 import * as Select from '@radix-ui/react-select'
 import { providerIcons } from './providers.tsx'
+
+function PickerTrigger(props: ComponentProps<typeof Select.Trigger>) {
+  const pressed = useRef(false)
+  return (
+    <Select.Trigger
+      {...props}
+      onPointerDown={event => {
+        pressed.current = event.pointerType !== 'mouse'
+      }}
+      onPointerCancel={() => {
+        pressed.current = false
+      }}
+      onClick={event => {
+        // A touch dismissing the menu can send its click to the newly exposed trigger.
+        if (event.detail > 0 && !pressed.current) event.preventDefault()
+        pressed.current = false
+      }}
+    />
+  )
+}
 
 function Chevron({ up = false }: { up?: boolean }) {
   return (
@@ -83,12 +103,12 @@ export function PickerSelect({ id, label, value, options, onValueChange, classNa
   const selected = options.find(option => option.value === value) ?? options[0]
   return (
     <Select.Root value={value} onValueChange={onValueChange}>
-      <Select.Trigger id={id} className={className ? 'picker ' + className : 'picker'} aria-label={label}>
+      <PickerTrigger id={id} className={className ? 'picker ' + className : 'picker'} aria-label={label}>
         <Select.Value>{selected?.label}</Select.Value>
         <Select.Icon className="picker-icon">
           <Chevron />
         </Select.Icon>
-      </Select.Trigger>
+      </PickerTrigger>
       <Select.Portal>
         <Select.Content position="popper" sideOffset={5} collisionPadding={10} className="pick-menu">
           <Select.ScrollUpButton className="pick-scroll">
@@ -136,7 +156,7 @@ function Dropdown({ field, label }: { field: HTMLSelectElement; label: string })
   }
   return (
     <Select.Root value={String(field.selectedIndex)} onValueChange={choose}>
-      <Select.Trigger
+      <PickerTrigger
         className={'picker' + (hasIcons ? ' icon-picker' : '') + (selected.value === '' ? ' is-all' : '')}
         id={id + 'Picker'}
         aria-label={label}
@@ -148,7 +168,7 @@ function Dropdown({ field, label }: { field: HTMLSelectElement; label: string })
         <Select.Icon className="picker-icon">
           <Chevron />
         </Select.Icon>
-      </Select.Trigger>
+      </PickerTrigger>
       <Select.Portal>
         <Select.Content
           position="popper"
