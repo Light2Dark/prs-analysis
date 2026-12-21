@@ -118,7 +118,16 @@ interface AgeSweepProps {
 
 export function AgeSweep({ age, end, gaps, sample, labels }: AgeSweepProps) {
   const max = Math.max(1, ...gaps.map(Math.abs))
-  const sweepNote = ageSummary(gaps, labels)
+  const currentIndex = age - 18
+  const nextLead = gaps.findIndex((gap, index) => index > currentIndex && gap >= 0.5)
+  const sweepNote =
+    gaps[currentIndex] <= -0.5 && nextLead !== -1 ? (
+      <>
+        You should reconsider PRS when you turn <strong>{nextLead + 18} years old.</strong>
+      </>
+    ) : (
+      ageSummary(gaps, labels)
+    )
   return (
     <>
       <p className="sweep-note">{sweepNote}</p>
