@@ -145,9 +145,8 @@ export function Research() {
     <>
       <div className="research-head">
         <h1>
-          Behind <em>the numbers</em>
+          Methodology <em>and sources</em>
         </h1>
-        <p className="research-subtitle">This research is for information only and is not financial advice.</p>
       </div>
 
       <section className="findings" aria-label="Key findings">
